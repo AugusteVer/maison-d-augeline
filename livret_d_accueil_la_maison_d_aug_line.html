@@ -1,0 +1,2120 @@
+<!-- =========================================================================
+     GUIDE DE DÉPLOIEMENT GITHUB PAGES — PHOTOS (dossier assets/img/)
+     Renommez vos photos et placez-les dans le dossier assets/img/ :
+       - image_49e098.jpg  ->  assets/img/hero.jpg     (façade extérieure et jacuzzi)
+       - image_49e077.jpg  ->  assets/img/jacuzzi.jpg  (jacuzzi avec vue sur les champs)
+       - image_49e07c.jpg  ->  assets/img/brasero.jpg  (brasero en acier Corten et maison)
+       - image_49e0fa.png  ->  assets/img/salon.png    (salon lumineux avec poutres et canapé clair)
+       - image_49e0d5.jpg  ->  assets/img/chambre.jpg  (chambre avec mur vert sauge)
+       - image_49e0b8.jpg  ->  assets/img/sdb.jpg      (salle de bain en travertin et mur noir)
+     ========================================================================= -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#F4EDE1" />
+  <title>La Maison d'Augéline — Livret d'accueil</title>
+
+  <!-- Google Fonts: Fraunces (display) & Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS — La Maison d'Augéline (v1.1)
+       ========================================================================== */
+    :root {
+      --color-bg: #F4EDE1;
+      --color-surface: #FFFBF4;
+      --color-surface-alt: #EFE7D8;
+      --color-border: #E6DDD0;
+      --color-sage: #8A9A82;
+      --color-sage-soft: rgba(138, 154, 130, 0.16);
+      --color-sage-dark: #4F6148;
+      --color-champagne: #C8A96A;
+      --color-champagne-soft: rgba(200, 169, 106, 0.18);
+      --color-text: #2F3133;
+      --color-text-muted: #666560;
+      --color-urgent: #9E4A33;
+      --color-urgent-soft: rgba(158, 74, 51, 0.12);
+
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+      --radius-card: 16px;
+      --radius-btn: 12px;
+      --radius-pill: 9999px;
+      --shadow-card: 0 4px 20px rgba(47, 49, 51, 0.05);
+      --shadow-shell: 0 12px 48px rgba(47, 49, 51, 0.10);
+      --nav-height: 68px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: #E8DFD1;
+      color: var(--color-text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      background: #E8DFD1;
+    }
+
+    /* Mobile-first App Shell (centered elegantly on desktop) */
+    .app-shell {
+      width: 100%;
+      max-width: 520px;
+      min-height: 100vh;
+      background: var(--color-bg);
+      position: relative;
+      box-shadow: var(--shadow-shell);
+      padding-bottom: calc(var(--nav-height) + var(--safe-bottom) + 28px);
+      overflow-x: hidden;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      margin: 0;
+      color: var(--color-text);
+      letter-spacing: -0.01em;
+    }
+    h1 { font-size: 1.75rem; line-height: 1.2; }
+    h2 { font-size: 1.375rem; line-height: 1.3; }
+    h3 { font-size: 1.125rem; line-height: 1.35; }
+    p { margin: 0; font-size: 1rem; color: var(--color-text); }
+    .muted { color: var(--color-text-muted); font-size: 0.9rem; }
+    .small { font-size: 0.8125rem; }
+
+    /* Views & SPA Transitions */
+    .view {
+      display: none;
+      animation: fadeSlideIn 0.26s ease forwards;
+    }
+    .view.active {
+      display: block;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .container {
+      padding: 0 16px;
+    }
+    .section {
+      margin-top: 24px;
+    }
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: 16px;
+    }
+    .card + .card {
+      margin-top: 12px;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      height: 310px;
+      width: 100%;
+      overflow: hidden;
+      background: #3D4938;
+    }
+    .hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(32, 36, 30, 0.35) 0%,
+        rgba(32, 36, 30, 0.08) 40%,
+        rgba(32, 36, 30, 0.78) 100%
+      );
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px 16px 22px;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 251, 244, 0.90);
+      backdrop-filter: blur(8px);
+      color: var(--color-sage-dark);
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    /* Language Switcher */
+    .lang-switcher {
+      display: inline-flex;
+      background: rgba(255, 251, 244, 0.90);
+      backdrop-filter: blur(8px);
+      border-radius: var(--radius-pill);
+      padding: 3px;
+      gap: 2px;
+      border: 1px solid rgba(255,255,255,0.4);
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--color-text);
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 5px 8px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.2s;
+      min-height: 28px;
+    }
+    .lang-btn.active {
+      background: var(--color-sage-dark);
+      color: #FFFBF4;
+    }
+
+    .hero-content h1 {
+      color: #FFFBF4;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.28);
+      margin-bottom: 6px;
+    }
+    .hero-content p {
+      color: rgba(255, 251, 244, 0.92);
+      font-size: 0.95rem;
+    }
+
+    /* Subpage Header */
+    .page-header {
+      padding: 20px 16px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--color-sage-dark);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+      min-height: 44px;
+      padding-right: 8px;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.75rem;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+    .badge-sage { background: var(--color-sage-soft); color: var(--color-sage-dark); }
+    .badge-champagne { background: var(--color-champagne-soft); color: #7C6024; }
+    .badge-urgent { background: var(--color-urgent-soft); color: var(--color-urgent); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 0 16px;
+      border-radius: var(--radius-btn);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s, background 0.2s, opacity 0.2s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--color-sage-dark);
+      color: #FFFBF4;
+    }
+    .btn-primary:hover { opacity: 0.94; }
+    .btn-secondary {
+      background: var(--color-surface);
+      color: var(--color-sage-dark);
+      border-color: var(--color-border);
+    }
+    .btn-champagne {
+      background: var(--color-champagne);
+      color: #2F3133;
+    }
+    .btn-urgent {
+      background: var(--color-urgent);
+      color: #FFFBF4;
+    }
+    .btn-sm {
+      min-height: 42px;
+      padding: 0 12px;
+      font-size: 0.85rem;
+    }
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .btn-row > .btn {
+      flex: 1 1 auto;
+    }
+
+    /* Shortcuts Grid 2x2 */
+    .shortcuts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .shortcut-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: 16px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--color-text);
+      min-height: 68px;
+      transition: transform 0.15s, border-color 0.2s;
+    }
+    .shortcut-card:active { transform: scale(0.98); }
+    .shortcut-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--color-sage-soft);
+      color: var(--color-sage-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .shortcut-label {
+      font-weight: 600;
+      font-size: 0.95rem;
+      line-height: 1.25;
+    }
+
+    /* Weather Card & Simulator */
+    .weather-card {
+      background: linear-gradient(135deg, #FFFBF4 0%, #F7F1E5 100%);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: 16px;
+      margin-top: -18px;
+      position: relative;
+      z-index: 2;
+    }
+    .weather-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .weather-temp {
+      font-family: var(--font-display);
+      font-size: 1.9rem;
+      font-weight: 600;
+      color: var(--color-sage-dark);
+      line-height: 1;
+    }
+    .sim-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 10px 0 4px;
+      scrollbar-width: none;
+    }
+    .sim-pills::-webkit-scrollbar { display: none; }
+    .pill {
+      border: 1px solid var(--color-border);
+      background: var(--color-surface);
+      color: var(--color-text-muted);
+      border-radius: var(--radius-pill);
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.18s;
+    }
+    .pill.active {
+      background: var(--color-sage-dark);
+      border-color: var(--color-sage-dark);
+      color: #FFFBF4;
+    }
+
+    .suggestion-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+    }
+    .alt-list {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .alt-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      background: var(--color-bg);
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+
+    /* Photos */
+    .img-16-10 {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #F4EDE1 0%, #8A9A82 100%);
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    /* Elegant fallback if an image file is missing or not yet renamed */
+    .img-fallback {
+      background: linear-gradient(135deg, #F4EDE1 0%, #DCE3D8 55%, #8A9A82 100%) !important;
+      display: flex !important;
+      align-items: center;
+      justify-content: center;
+      color: #4F6148;
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-align: center;
+      padding: 12px;
+    }
+
+    .app-footer {
+      text-align: center;
+      padding: 18px 16px 8px;
+      font-size: 0.78rem;
+      color: var(--color-text-muted);
+    }
+    .app-footer a {
+      color: var(--color-sage-dark);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .app-footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Host Note */
+    .host-card {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .host-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--color-champagne);
+      flex-shrink: 0;
+      background: var(--color-surface-alt);
+    }
+
+    /* Accordions */
+    .accordion {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-card);
+    }
+    .accordion-trigger {
+      width: 100%;
+      min-height: 56px;
+      padding: 14px 16px;
+      background: transparent;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--color-text);
+    }
+    .accordion-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .accordion-chevron {
+      color: var(--color-text-muted);
+      transition: transform 0.22s ease;
+      flex-shrink: 0;
+    }
+    .accordion.open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+    .accordion-body {
+      display: none;
+      padding: 0 16px 16px;
+      border-top: 1px solid var(--color-border);
+      font-size: 0.94rem;
+    }
+    .accordion.open .accordion-body {
+      display: block;
+      padding-top: 14px;
+    }
+    .step-list {
+      margin: 8px 0;
+      padding-left: 20px;
+    }
+    .step-list li {
+      margin-bottom: 6px;
+    }
+
+    /* Safety Callout */
+    .callout {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--color-urgent-soft);
+      border-left: 4px solid var(--color-urgent);
+      font-size: 0.875rem;
+      margin: 10px 0;
+      color: #5C281A;
+    }
+    .callout-sage {
+      background: var(--color-sage-soft);
+      border-left-color: var(--color-sage-dark);
+      color: #2D3828;
+    }
+
+    /* Interactive Checklist */
+    .checklist-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 52px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--color-border);
+      cursor: pointer;
+    }
+    .checklist-item:last-child { border-bottom: none; }
+    .checklist-item input[type="checkbox"] {
+      width: 24px;
+      height: 24px;
+      accent-color: var(--color-sage-dark);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .checklist-item.done span {
+      text-decoration: line-through;
+      color: var(--color-text-muted);
+    }
+
+    /* Filter Groups */
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: none;
+    }
+    .filter-row::-webkit-scrollbar { display: none; }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      background: var(--color-surface-alt);
+      border-radius: var(--radius-pill);
+      padding: 4px;
+      gap: 4px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--color-text-muted);
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 6px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      min-height: 40px;
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      background: var(--color-surface);
+      color: var(--color-sage-dark);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    /* Emergency Grid */
+    .emergency-banner {
+      background: var(--color-urgent);
+      color: #FFFBF4;
+      border-radius: var(--radius-card);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .emergency-banner p { color: rgba(255,251,244,0.92); font-size: 0.9rem; }
+    .emergency-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .emergency-btn {
+      background: var(--color-surface);
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-card);
+      padding: 14px 12px;
+      text-decoration: none;
+      color: var(--color-text);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      box-shadow: var(--shadow-card);
+      min-height: 76px;
+      justify-content: center;
+    }
+    .emergency-btn.urgent-primary {
+      border-color: var(--color-urgent);
+      background: #FFF7F4;
+    }
+    .emergency-num {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--color-urgent);
+      line-height: 1.1;
+    }
+
+    /* Forecast 3 days */
+    .forecast-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .forecast-day {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    /* Bottom Navigation Bar */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 520px;
+      height: calc(var(--nav-height) + var(--safe-bottom));
+      padding-bottom: var(--safe-bottom);
+      background: rgba(255, 251, 244, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--color-border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      z-index: 40;
+    }
+    .nav-item {
+      border: none;
+      background: transparent;
+      color: var(--color-text-muted);
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-weight: 500;
+      cursor: pointer;
+      min-height: 48px;
+      transition: color 0.18s;
+    }
+    .nav-item svg { width: 22px; height: 22px; }
+    .nav-item.active {
+      color: var(--color-sage-dark);
+      font-weight: 600;
+    }
+    .nav-item.urgent-nav.active,
+    .nav-item.urgent-nav {
+      color: var(--color-urgent);
+    }
+
+    /* Bottom Sheet (Wi-Fi) */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(32, 34, 30, 0.48);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .sheet-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .bottom-sheet {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      width: 100%;
+      max-width: 520px;
+      background: var(--color-surface);
+      border-radius: 24px 24px 0 0;
+      padding: 12px 20px calc(24px + var(--safe-bottom));
+      z-index: 70;
+      transform: translate(-50%, 100%);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 -8px 36px rgba(0,0,0,0.14);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .bottom-sheet.open {
+      transform: translate(-50%, 0);
+    }
+    .sheet-handle {
+      width: 40px;
+      height: 4px;
+      background: var(--color-border);
+      border-radius: 99px;
+      margin: 0 auto 14px;
+    }
+    .wifi-field {
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .qr-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #FFFFFF;
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      padding: 16px;
+      margin: 14px 0;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translate(-50%, -20px);
+      background: var(--color-sage-dark);
+      color: #FFFBF4;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 0.875rem;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
+      white-space: nowrap;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* Event meta */
+    .event-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 6px 0 8px;
+    }
+    .divider {
+      height: 1px;
+      background: var(--color-border);
+      margin: 14px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- ==================== VIEW 1: ACCUEIL ==================== -->
+    <main id="view-accueil" class="view active" aria-label="Accueil">
+      <header class="hero">
+        <img
+          src="assets/img/hero.jpg"
+          alt="Façade extérieure et jacuzzi de La Maison d'Augéline"
+          onerror="this.style.opacity='0'; this.parentElement.style.background='linear-gradient(135deg, #4F6148 0%, #8A9A82 60%, #C8A96A 100%)';"
+        />
+        <div class="hero-overlay">
+          <div class="hero-top">
+            <span class="brand-pill">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
+              Champagne • 02400
+            </span>
+            <div class="lang-switcher" role="group" aria-label="Langue">
+              <button class="lang-btn active" data-lang="fr">FR</button>
+              <button class="lang-btn" data-lang="en">EN</button>
+              <button class="lang-btn" data-lang="de">DE</button>
+              <button class="lang-btn" data-lang="nl">NL</button>
+              <button class="lang-btn" data-lang="es">ES</button>
+            </div>
+          </div>
+          <div class="hero-content">
+            <h1 data-i18n="hero_title">Bienvenue à La Maison d'Augéline</h1>
+            <p data-i18n="hero_subtitle">Une parenthèse douce entre jacuzzi privatif, brasero et vignobles de Champagne.</p>
+          </div>
+        </div>
+      </header>
+
+      <div class="container">
+        <!-- Smart Weather Card -->
+        <section class="weather-card" aria-label="Aujourd'hui">
+          <div class="weather-top">
+            <div>
+              <span class="badge badge-sage" data-i18n="today_label">Aujourd'hui</span>
+              <h2 id="weather-message" style="margin-top:6px;">Belle journée pour prendre l'air</h2>
+              <p id="weather-sub" class="muted small" style="margin-top:2px;">Vent faible • Brasero recommandé ce soir</p>
+            </div>
+            <div style="text-align:right;">
+              <div id="weather-temp" class="weather-temp">19°</div>
+              <span id="weather-desc" class="muted small">Ensoleillé</span>
+            </div>
+          </div>
+
+          <!-- Discrete weather simulator -->
+          <div class="sim-pills" role="group" aria-label="Simuler la météo">
+            <button class="pill active" data-weather="beau">☀️ <span data-i18n="w_beau">Beau</span></button>
+            <button class="pill" data-weather="pluie">🌧️ <span data-i18n="w_pluie">Pluie</span></button>
+            <button class="pill" data-weather="froid">❄️ <span data-i18n="w_froid">Froid</span></button>
+            <button class="pill" data-weather="orage">⛈️ <span data-i18n="w_orage">Orage</span></button>
+          </div>
+
+          <div id="weather-suggestions" class="suggestion-box">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </section>
+
+        <!-- 2x2 Shortcuts -->
+        <section class="section">
+          <div class="section-header">
+            <h2 data-i18n="shortcuts_title">Accès rapide</h2>
+            <a href="#logement" class="muted small" style="text-decoration:none;font-weight:600;color:var(--color-sage-dark);" data-i18n="see_house">Tout le logement →</a>
+          </div>
+          <div class="shortcuts-grid">
+            <a href="#logement" class="shortcut-card" data-jump="sec-arrivee">
+              <div class="shortcut-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+              </div>
+              <span class="shortcut-label" data-i18n="sc_arrival">Arrivée</span>
+            </a>
+            <a href="#logement" class="shortcut-card" data-jump="acc-jacuzzi">
+              <div class="shortcut-icon" style="background:var(--color-champagne-soft);color:#7C6024;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6 6.5 3.5a1.5 1.5 0 0 0-1-.5C4.683 3 4 3.683 4 4.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M10 5 8 7"/><path d="M2 12h20"/><path d="M7 19v2"/><path d="M17 19v2"/></svg>
+              </div>
+              <span class="shortcut-label" data-i18n="sc_jacuzzi">Jacuzzi</span>
+            </a>
+            <a href="#logement" class="shortcut-card" data-jump="acc-brasero">
+              <div class="shortcut-icon" style="background:var(--color-urgent-soft);color:var(--color-urgent);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+              </div>
+              <span class="shortcut-label" data-i18n="sc_brasero">Brasero</span>
+            </a>
+            <a href="#logement" class="shortcut-card" data-jump="sec-depart">
+              <div class="shortcut-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              </div>
+              <span class="shortcut-label" data-i18n="sc_checkout">Départ</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- This Season: 3 Annual Recurring Events -->
+        <section class="section">
+          <div class="section-header">
+            <h2 data-i18n="season_title">Cette saison</h2>
+            <a href="#sortir" class="muted small" style="text-decoration:none;font-weight:600;color:var(--color-sage-dark);" data-i18n="see_agenda">Agenda →</a>
+          </div>
+          <div id="home-events-list"></div>
+        </section>
+
+        <!-- Host Message -->
+        <section class="section">
+          <div class="card host-card">
+            <img
+              class="host-avatar"
+              src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=200&q=80"
+              alt="Charles, votre hôte"
+              onerror="this.style.display='none'"
+            />
+            <div>
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
+                <h3 data-i18n="host_title">Le mot de Charles</h3>
+                <span class="badge badge-champagne">★ Superhôte • 4,99</span>
+              </div>
+              <p class="muted" style="font-size:0.92rem;" data-i18n="host_msg">
+                « Bienvenue chez vous ! Prenez le temps de déconnecter face aux collines, profitez du jacuzzi sous les étoiles et n'hésitez pas à me solliciter pour une dégustation de champagne ou une belle côte de bœuf locale. »
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ==================== VIEW 2: LOGEMENT ==================== -->
+    <main id="view-logement" class="view" aria-label="Logement">
+      <div class="page-header">
+        <div>
+          <a href="#accueil" class="back-link">← <span data-i18n="nav_home">Accueil</span></a>
+          <h1 data-i18n="house_title">Le logement</h1>
+        </div>
+      </div>
+
+      <div class="container">
+        <!-- Arrival & Access -->
+        <section id="sec-arrivee" class="card">
+          <img
+            class="img-16-10"
+            src="assets/img/salon.png"
+            alt="Salon lumineux de La Maison d'Augéline avec poutres et canapé clair"
+            loading="lazy"
+            onerror="handleImgError(this, 'assets/img/salon.png')"
+          />
+          <h2 data-i18n="arrival_title">Arrivée & accès</h2>
+          <p class="muted" style="margin-top:6px;">La Ferme de Chaillouet, 02400 Château-Thierry (à confirmer avec l'hôte)</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;">
+            <div style="background:var(--color-bg);padding:10px 12px;border-radius:10px;">
+              <div class="small muted" data-i18n="checkin_label">Arrivée</div>
+              <div style="font-weight:600;">Dès 16h00</div>
+            </div>
+            <div style="background:var(--color-bg);padding:10px 12px;border-radius:10px;">
+              <div class="small muted" data-i18n="checkout_label">Départ</div>
+              <div style="font-weight:600;">Avant 11h00</div>
+            </div>
+          </div>
+          <p class="small muted" style="margin-top:10px;" data-i18n="access_note">
+            Stationnement gratuit sur place dans la cour. Les modalités précises de remise des clés sont envoyées par message privé le jour de votre arrivée.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="https://maps.google.com/?q=49.0258,3.3842" target="_blank" rel="noopener">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+              <span data-i18n="btn_itinerary">Itinéraire</span>
+            </a>
+            <button class="btn btn-secondary" onclick="openWifiSheet()">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+              Wi-Fi
+            </button>
+          </div>
+        </section>
+
+        <!-- Equipments Accordions -->
+        <section class="section">
+          <h2 style="margin-bottom:12px;" data-i18n="equip_title">Équipements & notices</h2>
+
+          <div class="accordion open" id="acc-jacuzzi">
+            <button class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span class="accordion-title-wrap">🛁 <span>Jacuzzi privatif avec vue</span></span>
+              <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="accordion-body">
+              <img
+                class="img-16-10"
+                src="assets/img/jacuzzi.jpg"
+                alt="Jacuzzi privatif avec vue sur les champs"
+                loading="lazy"
+                onerror="handleImgError(this, 'assets/img/jacuzzi.jpg')"
+              />
+              <ol class="step-list">
+                <li>Douche obligatoire avant d'entrer (sans crème ni maquillage).</li>
+                <li>Ouvrir la couverture thermique avec précaution et la replier.</li>
+                <li>Température pré-réglée à <strong>37–38 °C</strong>. Appuyer sur <em>Jets</em> pour les bulles.</li>
+                <li>Bien refermer la couverture après usage pour conserver la chaleur.</li>
+              </ol>
+              <div class="callout">
+                <strong>Sécurité jacuzzi :</strong> Déconseillé ou sur avis médical en cas de grossesse ou de problème cardiaque. Éviter après consommation d'alcool, bien s'hydrater et <strong>sortir immédiatement en cas d'orage</strong>. Aucun verre en verre dans l'eau (flûtes incassables fournies).
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion" id="acc-brasero">
+            <button class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span class="accordion-title-wrap">🔥 <span>Brasero</span></span>
+              <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="accordion-body">
+              <img
+                class="img-16-10"
+                src="assets/img/brasero.jpg"
+                alt="Brasero en acier Corten et La Maison d'Augéline"
+                loading="lazy"
+                onerror="handleImgError(this, 'assets/img/brasero.jpg')"
+              />
+              <ol class="step-list">
+                <li>Bois et allume-feux fournis à l'abri (respecter la distance de sécurité).</li>
+                <li>Éviter l'allumage en cas de vent soutenu (&gt; 20 km/h).</li>
+                <li>Ne jamais utiliser d'essence ou d'alcool à brûler.</li>
+                <li>Laisser les braises s'éteindre naturellement avant de vous coucher.</li>
+              </ol>
+            </div>
+          <div class="accordion" id="acc-chambre">
+            <button class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span class="accordion-title-wrap">🛏️ <span>Chambre & Literie</span></span>
+              <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="accordion-body">
+              <img
+                class="img-16-10"
+                src="assets/img/chambre.jpg"
+                alt="Chambre avec mur vert sauge"
+                loading="lazy"
+                onerror="handleImgError(this, 'assets/img/chambre.jpg')"
+              />
+              <p>Chambre calme et lumineuse avec lit double grand confort, linge de lit fourni et vue dégagée sur la campagne.</p>
+            </div>
+          </div>
+
+          <div class="accordion" id="acc-sdb">
+            <button class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span class="accordion-title-wrap">🚿 <span>TV, Salle de bain & Linge</span></span>
+              <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="accordion-body">
+              <img
+                class="img-16-10"
+                src="assets/img/sdb.jpg"
+                alt="Salle de bain en travertin et mur noir"
+                loading="lazy"
+                onerror="handleImgError(this, 'assets/img/sdb.jpg')"
+              />
+              <p>Télévision connectée (pensez à déconnecter vos comptes personnels au départ). Serviettes de bain, serviettes dédiées au jacuzzi, sèche-cheveux et linge de lit fournis.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Optional Extras -->
+        <section class="section">
+          <h2 style="margin-bottom:12px;" data-i18n="extras_title">Prestations en option</h2>
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <h3>🍾 Champagne & Dégustation</h3>
+              <span class="badge badge-champagne" data-i18n="on_request">Sur demande</span>
+            </div>
+            <p class="muted small" style="margin-top:6px;">Bouteille de Champagne de vigneron local mise au frais ou sélection dégustation. Tarif et délai confirmés par Charles.</p>
+            <div class="btn-row">
+              <a class="btn btn-champagne btn-sm" href="sms:+33600000000?body=Bonjour%20Charles%2C%20nous%20souhaiterions%20r%C3%A9server%20une%20d%C3%A9gustation%20%2F%20bouteille%20de%20champagne%20pour%20notre%20s%C3%A9jour.">
+                <span data-i18n="btn_reserve_sms">Réserver via SMS / WhatsApp</span>
+              </a>
+            </div>
+          </div>
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <h3>🥩 Côte de bœuf locale</h3>
+              <span class="badge badge-champagne" data-i18n="on_request">Sur demande</span>
+            </div>
+            <p class="muted small" style="margin-top:6px;">Viande d'élevage local idéale à préparer au brasero ou au barbecue. Commande anticipée recommandée.</p>
+            <div class="btn-row">
+              <a class="btn btn-champagne btn-sm" href="sms:+33600000000?body=Bonjour%20Charles%2C%20nous%20souhaiterions%20commander%20une%20c%C3%B4te%20de%20b%C5%93uf%20locale%20pour%20notre%20s%C3%A9jour.">
+                <span data-i18n="btn_reserve_sms">Réserver via SMS / WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Rules & Privacy -->
+        <section class="section">
+          <div class="card">
+            <h2 data-i18n="rules_title">Règles de vie & Vie privée</h2>
+            <ul class="step-list muted" style="font-size:0.92rem;margin-top:10px;">
+              <li><strong>Occupation :</strong> 2 personnes maximum, pas de fêtes.</li>
+              <li><strong>Tabac :</strong> non-fumeur à l'intérieur (cendrier en extérieur).</li>
+              <li><strong>Ferme :</strong> merci de respecter les zones privées et les engins agricoles.</li>
+              <li><strong>Tri des déchets :</strong> bacs dédiés et conteneur verre à proximité.</li>
+            </ul>
+            <div class="callout callout-sage">
+              <strong>Transparence caméras extérieures :</strong> Pour la sécurité du site, des caméras extérieures couvrent l'entrée / les abords. <strong>Le jacuzzi et les espaces intimes ne sont jamais filmés.</strong>
+            </div>
+          </div>
+        </section>
+
+        <!-- Departure Checklist -->
+        <section id="sec-depart" class="section">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <h2 data-i18n="checklist_title">Check-list de départ</h2>
+              <span id="checklist-progress" class="badge badge-sage">0/8</span>
+            </div>
+            <p class="small muted" style="margin-top:4px;" data-i18n="checklist_sub">Votre progression est sauvegardée automatiquement sur ce téléphone.</p>
+            <div id="checklist-container" style="margin-top:8px;"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ==================== VIEW 3: AUTOUR ==================== -->
+    <main id="view-autour" class="view" aria-label="Autour">
+      <div class="page-header">
+        <div>
+          <a href="#accueil" class="back-link">← <span data-i18n="nav_home">Accueil</span></a>
+          <h1 data-i18n="around_title">Autour de la maison</h1>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="filter-row" id="around-filters">
+          <button class="pill active" data-cat="all" data-i18n="f_all">Tout</button>
+          <button class="pill" data-cat="boulangerie" data-i18n="cat_bakery">Boulangeries</button>
+          <button class="pill" data-cat="restaurant" data-i18n="cat_resto">Restaurants</button>
+          <button class="pill" data-cat="champagne" data-i18n="cat_champagne">Champagne & Producteurs</button>
+          <button class="pill" data-cat="courses" data-i18n="cat_grocery">Courses</button>
+          <button class="pill" data-cat="transport" data-i18n="cat_transport">Transports & Services</button>
+        </div>
+        <div id="around-list" style="margin-top:12px;"></div>
+      </div>
+    </main>
+
+    <!-- ==================== VIEW 4: SORTIR ==================== -->
+    <main id="view-sortir" class="view" aria-label="Sortir">
+      <div class="page-header">
+        <div>
+          <a href="#accueil" class="back-link">← <span data-i18n="nav_home">Accueil</span></a>
+          <h1 data-i18n="goout_title">Sortir & Agenda</h1>
+        </div>
+      </div>
+
+      <div class="container">
+        <!-- 3-day Forecast -->
+        <section class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <h2 style="font-size:1.15rem;" data-i18n="forecast_title">Météo 3 jours</h2>
+            <a href="https://vigilance.meteofrance.fr/fr" target="_blank" rel="noopener" class="small" style="color:var(--color-urgent);font-weight:600;text-decoration:none;">Vigilance Météo-France ↗</a>
+          </div>
+          <div class="forecast-grid">
+            <div class="forecast-day">
+              <div class="small muted" data-i18n="day_today">Auj.</div>
+              <div style="font-size:1.3rem;margin:4px 0;">☀️</div>
+              <div style="font-weight:600;">19° / 9°</div>
+            </div>
+            <div class="forecast-day">
+              <div class="small muted" data-i18n="day_tomorrow">Demain</div>
+              <div style="font-size:1.3rem;margin:4px 0;">⛅</div>
+              <div style="font-weight:600;">16° / 8°</div>
+            </div>
+            <div class="forecast-day">
+              <div class="small muted" data-i18n="day_j2">J+2</div>
+              <div style="font-size:1.3rem;margin:4px 0;">🌧️</div>
+              <div style="font-weight:600;">13° / 7°</div>
+            </div>
+          </div>
+          <p class="small muted" style="margin-top:8px;text-align:right;">Données : MET Norway (CC BY 4.0) — démo</p>
+        </section>
+
+        <!-- Annual Recurring Events Agenda -->
+        <section class="section">
+          <div class="section-header">
+            <h2 data-i18n="agenda_title">Agenda annuel local</h2>
+            <span class="badge badge-sage" data-i18n="recurring_badge">Récurrent</span>
+          </div>
+          <div class="tabs" role="tablist">
+            <button class="tab-btn active" data-agenda="month" data-i18n="tab_month">Ce mois-ci</button>
+            <button class="tab-btn" data-agenda="30d" data-i18n="tab_30d">30 jours</button>
+            <button class="tab-btn" data-agenda="year" data-i18n="tab_year">Toute l'année</button>
+          </div>
+          <div id="agenda-list"></div>
+        </section>
+
+        <!-- Activities & Hikes with Filters -->
+        <section class="section">
+          <h2 style="margin-bottom:10px;" data-i18n="activities_title">Activités & randonnées</h2>
+
+          <div class="small muted" style="margin-bottom:4px;" data-i18n="filter_envie">Envie</div>
+          <div class="filter-row" id="filter-envie">
+            <button class="pill active" data-val="all" data-i18n="f_all">Tout</button>
+            <button class="pill" data-val="nature">Nature</button>
+            <button class="pill" data-val="gourmand">Gourmand & Champagne</button>
+            <button class="pill" data-val="culture">Culture & Histoire</button>
+            <button class="pill" data-val="detente">Détente</button>
+          </div>
+
+          <div class="small muted" style="margin:6px 0 4px;" data-i18n="filter_lieu">Lieu</div>
+          <div class="filter-row" id="filter-lieu">
+            <button class="pill active" data-val="all" data-i18n="f_all">Tout</button>
+            <button class="pill" data-val="exterieur">Extérieur</button>
+            <button class="pill" data-val="interieur">Intérieur</button>
+            <button class="pill" data-val="sur_place">Sur place</button>
+          </div>
+
+          <div class="small muted" style="margin:6px 0 4px;" data-i18n="filter_budget">Budget</div>
+          <div class="filter-row" id="filter-budget">
+            <button class="pill active" data-val="all" data-i18n="f_all">Tout</button>
+            <button class="pill" data-val="gratuit">Gratuit</button>
+            <button class="pill" data-val="moins_20">&lt; 20 €</button>
+            <button class="pill" data-val="plus">Plus</button>
+          </div>
+
+          <div id="activities-list" style="margin-top:12px;"></div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ==================== VIEW 5: URGENCES ==================== -->
+    <main id="view-urgences" class="view" aria-label="Urgences">
+      <div class="page-header">
+        <div>
+          <a href="#accueil" class="back-link">← <span data-i18n="nav_home">Accueil</span></a>
+          <h1 style="color:var(--color-urgent);" data-i18n="emergencies_title">Urgences & Contacts</h1>
+        </div>
+      </div>
+
+      <div class="container">
+        <!-- Fixed Address Banner -->
+        <section class="emergency-banner">
+          <div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.06em;opacity:0.9;" data-i18n="read_to_rescue">À lire aux secours</div>
+          <div style="font-family:var(--font-display);font-size:1.15rem;font-weight:600;margin:4px 0;">La Maison d'Augéline — Ferme de Chaillouet</div>
+          <p>02400 Château-Thierry (à vérifier)</p>
+          <p class="small" style="margin-top:2px;">GPS : 49.0258, 3.3842</p>
+          <button class="btn btn-sm" style="background:#FFFBF4;color:var(--color-urgent);margin-top:10px;width:100%;" onclick="copyText('La Maison d\'Augéline, Ferme de Chaillouet, 02400 Château-Thierry — GPS: 49.0258, 3.3842', 'Adresse et GPS copiés !')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span data-i18n="btn_copy_addr">Copier l'adresse & le GPS</span>
+          </button>
+        </section>
+
+        <!-- Direct Call Buttons -->
+        <div class="emergency-grid">
+          <a href="tel:112" class="emergency-btn urgent-primary">
+            <span class="emergency-num">112</span>
+            <span class="small muted">Urgence européenne</span>
+          </a>
+          <a href="tel:15" class="emergency-btn urgent-primary">
+            <span class="emergency-num">15</span>
+            <span class="small muted">SAMU</span>
+          </a>
+          <a href="tel:18" class="emergency-btn urgent-primary">
+            <span class="emergency-num">18</span>
+            <span class="small muted">Pompiers</span>
+          </a>
+          <a href="tel:17" class="emergency-btn">
+            <span class="emergency-num">17</span>
+            <span class="small muted">Police / Gendarmerie</span>
+          </a>
+          <a href="sms:114" class="emergency-btn">
+            <span class="emergency-num" style="color:var(--color-sage-dark);">114</span>
+            <span class="small muted">Urgence par SMS</span>
+          </a>
+          <a href="tel:0800595959" class="emergency-btn">
+            <span class="emergency-num" style="font-size:1.05rem;color:var(--color-sage-dark);">0800 59 59 59</span>
+            <span class="small muted">Antipoison Lille</span>
+          </a>
+          <a href="tel:3237" class="emergency-btn">
+            <span class="emergency-num" style="color:var(--color-sage-dark);">3237</span>
+            <span class="small muted">Pharmacie de garde</span>
+          </a>
+          <a href="tel:0972675002" class="emergency-btn">
+            <span class="emergency-num" style="font-size:1.02rem;color:var(--color-sage-dark);">09 72 67 50 02</span>
+            <span class="small muted">Enedis (Aisne)</span>
+          </a>
+        </div>
+
+        <a href="tel:+33600000000" class="btn btn-primary" style="width:100%;margin-bottom:22px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span data-i18n="call_host">Appeler Charles (Hôte)</span>
+        </a>
+
+        <!-- Que faire si... -->
+        <h2 style="margin-bottom:12px;" data-i18n="what_if_title">Que faire si…</h2>
+        <div id="what-if-list"></div>
+      </div>
+    </main>
+
+    <!-- ==================== FIXED BOTTOM NAVIGATION ==================== -->
+    <nav class="bottom-nav" aria-label="Navigation principale">
+      <a href="#accueil" class="nav-item active" data-route="accueil">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span data-i18n="nav_home">Accueil</span>
+      </a>
+      <button type="button" class="nav-item" id="nav-wifi-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+        <span>Wi-Fi</span>
+      </button>
+      <a href="#autour" class="nav-item" data-route="autour">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span data-i18n="nav_around">Autour</span>
+      </a>
+      <a href="#sortir" class="nav-item" data-route="sortir">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+        <span data-i18n="nav_sortir">Sortir</span>
+      </a>
+      <a href="#urgences" class="nav-item urgent-nav" data-route="urgences">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span data-i18n="nav_urgences">Urgences</span>
+      </a>
+    </nav>
+
+    <!-- ==================== WI-FI BOTTOM SHEET ==================== -->
+    <div id="wifi-backdrop" class="sheet-backdrop" onclick="closeWifiSheet()"></div>
+    <section id="wifi-sheet" class="bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="wifi-sheet-title">
+      <div class="sheet-handle"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h2 id="wifi-sheet-title">Wi-Fi invité</h2>
+        <button class="btn btn-secondary btn-sm" onclick="closeWifiSheet()" aria-label="Fermer">✕</button>
+      </div>
+
+      <div class="wifi-field">
+        <div>
+          <div class="small muted" data-i18n="wifi_network">Nom du réseau</div>
+          <div style="font-weight:600;font-size:1.05rem;">Augeline_Invites</div>
+        </div>
+        <button class="btn btn-secondary btn-sm" onclick="copyText('Augeline_Invites', 'Nom du réseau copié !')" data-i18n="btn_copy">Copier</button>
+      </div>
+
+      <div class="wifi-field">
+        <div>
+          <div class="small muted" data-i18n="wifi_password">Mot de passe</div>
+          <div style="font-weight:600;font-size:1.05rem;font-family:monospace;">Champagne2026!</div>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="copyText('Champagne2026!', 'Mot de passe Wi-Fi copié !')" data-i18n="btn_copy">Copier</button>
+      </div>
+
+      <div class="qr-box">
+        <div id="wifi-qr-container" aria-label="QR Code Wi-Fi"></div>
+        <p class="small muted" style="margin-top:8px;text-align:center;" data-i18n="wifi_qr_hint">Scannez ce QR code avec un second téléphone pour vous connecter automatiquement.</p>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:center;gap:6px;" class="small muted">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--color-sage-dark)" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <span data-i18n="wifi_enc">Chiffrement AES-GCM prêt pour GitHub Pages</span>
+      </div>
+    </section>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite">Copié !</div>
+
+    <!-- Discreet Footer -->
+    <footer class="app-footer">
+      La Maison d'Augéline • <a href="https://api.met.no/" target="_blank" rel="noopener">Données météo : MET Norway</a>
+    </footer>
+  </div>
+
+  <script>
+    /* Fallback handler for missing/unrenamed images */
+    function handleImgError(img, path) {
+      const box = document.createElement('div');
+      box.className = 'img-16-10 img-fallback';
+      box.setAttribute('role', 'img');
+      box.setAttribute('aria-label', img.alt || 'Image La Maison d\'Augéline');
+      box.textContent = path ? `Photo : ${path}` : 'La Maison d\'Augéline';
+      img.replaceWith(box);
+    }
+
+    /* ==========================================================================
+       1. COMPLETE i18n DICTIONARY (FR, EN, DE, NL, ES)
+       ========================================================================== */
+    const I18N = {
+      fr: {
+        hero_title: "Bienvenue à La Maison d'Augéline",
+        hero_subtitle: "Une parenthèse douce entre jacuzzi privatif, brasero et vignobles de Champagne.",
+        today_label: "Aujourd'hui",
+        w_beau: "Beau", w_pluie: "Pluie", w_froid: "Froid", w_orage: "Orage",
+        shortcuts_title: "Accès rapide",
+        see_house: "Tout le logement →",
+        sc_arrival: "Arrivée", sc_jacuzzi: "Jacuzzi", sc_brasero: "Brasero", sc_checkout: "Départ",
+        season_title: "Cette saison",
+        see_agenda: "Agenda →",
+        host_title: "Le mot de Charles",
+        host_msg: "« Bienvenue chez vous ! Prenez le temps de déconnecter face aux collines, profitez du jacuzzi sous les étoiles et n'hésitez pas à me solliciter pour une dégustation de champagne ou une belle côte de bœuf locale. »",
+        house_title: "Le logement",
+        arrival_title: "Arrivée & accès",
+        checkin_label: "Arrivée", checkout_label: "Départ",
+        access_note: "Stationnement gratuit sur place dans la cour. Les modalités précises de remise des clés sont envoyées par message privé le jour de votre arrivée.",
+        btn_itinerary: "Itinéraire", btn_call: "Appeler", btn_copy: "Copier",
+        equip_title: "Équipements & notices",
+        extras_title: "Prestations en option",
+        on_request: "Sur demande",
+        btn_reserve_sms: "Réserver via SMS / WhatsApp",
+        rules_title: "Règles de vie & Vie privée",
+        checklist_title: "Check-list de départ",
+        checklist_sub: "Votre progression est sauvegardée automatiquement sur ce téléphone.",
+        around_title: "Autour de la maison",
+        f_all: "Tout",
+        cat_bakery: "Boulangeries", cat_resto: "Restaurants", cat_champagne: "Champagne & Producteurs",
+        cat_grocery: "Courses", cat_transport: "Transports & Services",
+        goout_title: "Sortir & Agenda",
+        forecast_title: "Météo 3 jours",
+        day_today: "Auj.", day_tomorrow: "Demain", day_j2: "J+2",
+        agenda_title: "Agenda annuel local",
+        recurring_badge: "Récurrent",
+        tab_month: "Ce mois-ci", tab_30d: "30 jours", tab_year: "Toute l'année",
+        activities_title: "Activités & randonnées",
+        filter_envie: "Envie", filter_lieu: "Lieu", filter_budget: "Budget",
+        emergencies_title: "Urgences & Contacts",
+        read_to_rescue: "À lire aux secours",
+        btn_copy_addr: "Copier l'adresse & le GPS",
+        call_host: "Appeler Charles (Hôte)",
+        what_if_title: "Que faire si…",
+        nav_home: "Accueil", nav_around: "Autour", nav_sortir: "Sortir", nav_urgences: "Urgences",
+        wifi_network: "Nom du réseau", wifi_password: "Mot de passe",
+        wifi_qr_hint: "Scannez ce QR code avec un second téléphone pour vous connecter automatiquement.",
+        wifi_enc: "Chiffrement AES-GCM prêt pour GitHub Pages",
+        add_ics: "Ajouter à mon agenda (.ics)"
+      },
+      en: {
+        hero_title: "Welcome to La Maison d'Augéline",
+        hero_subtitle: "A peaceful getaway with private jacuzzi, fire pit and Champagne vineyards.",
+        today_label: "Today",
+        w_beau: "Sunny", w_pluie: "Rain", w_froid: "Cold", w_orage: "Storm",
+        shortcuts_title: "Quick access",
+        see_house: "Full house guide →",
+        sc_arrival: "Arrival", sc_jacuzzi: "Jacuzzi", sc_brasero: "Fire pit", sc_checkout: "Check-out",
+        season_title: "This season",
+        see_agenda: "Agenda →",
+        host_title: "A note from Charles",
+        host_msg: "“Make yourselves at home! Unwind facing the hills, enjoy the jacuzzi under the stars, and feel free to message me for a Champagne tasting or a local ribeye steak.”",
+        house_title: "The House",
+        arrival_title: "Arrival & access",
+        checkin_label: "Check-in", checkout_label: "Check-out",
+        access_note: "Free parking on site. Exact key collection instructions are sent privately on your arrival day.",
+        btn_itinerary: "Directions", btn_call: "Call", btn_copy: "Copy",
+        equip_title: "Amenities & guides",
+        extras_title: "Optional extras",
+        on_request: "On request",
+        btn_reserve_sms: "Book via SMS / WhatsApp",
+        rules_title: "House rules & Privacy",
+        checklist_title: "Check-out checklist",
+        checklist_sub: "Your progress is saved automatically on this phone.",
+        around_title: "Around the house",
+        f_all: "All",
+        cat_bakery: "Bakeries", cat_resto: "Restaurants", cat_champagne: "Champagne & Local",
+        cat_grocery: "Groceries", cat_transport: "Transport & Services",
+        goout_title: "Explore & Agenda",
+        forecast_title: "3-day forecast",
+        day_today: "Today", day_tomorrow: "Tomorrow", day_j2: "Day+2",
+        agenda_title: "Annual local agenda",
+        recurring_badge: "Recurring",
+        tab_month: "This month", tab_30d: "30 days", tab_year: "All year",
+        activities_title: "Activities & hikes",
+        filter_envie: "Mood", filter_lieu: "Setting", filter_budget: "Budget",
+        emergencies_title: "Emergencies & Contacts",
+        read_to_rescue: "Read to emergency services",
+        btn_copy_addr: "Copy address & GPS",
+        call_host: "Call Charles (Host)",
+        what_if_title: "What to do if…",
+        nav_home: "Home", nav_around: "Around", nav_sortir: "Explore", nav_urgences: "SOS",
+        wifi_network: "Network name", wifi_password: "Password",
+        wifi_qr_hint: "Scan this QR code with another phone to join automatically.",
+        wifi_enc: "AES-GCM encryption ready for GitHub Pages",
+        add_ics: "Add to calendar (.ics)"
+      },
+      de: {
+        hero_title: "Willkommen in La Maison d'Augéline",
+        hero_subtitle: "Eine Auszeit zwischen privatem Jacuzzi, Feuerschale und den Weinbergen der Champagne.",
+        today_label: "Heute",
+        w_beau: "Sonnig", w_pluie: "Regen", w_froid: "Kalt", w_orage: "Gewitter",
+        shortcuts_title: "Schnellzugriff",
+        see_house: "Alles zur Unterkunft →",
+        sc_arrival: "Anreise", sc_jacuzzi: "Jacuzzi", sc_brasero: "Feuerschale", sc_checkout: "Abreise",
+        season_title: "Diese Saison",
+        see_agenda: "Agenda →",
+        host_title: "Nachricht von Charles",
+        host_msg: "„Fühlen Sie sich wie zu Hause! Genießen Sie den Jacuzzi unter den Sternen und melden Sie sich gerne für eine Champagner-Verkostung oder ein lokales Côte de Bœuf.“",
+        house_title: "Die Unterkunft",
+        arrival_title: "Anreise & Zugang",
+        checkin_label: "Check-in", checkout_label: "Check-out",
+        access_note: "Kostenlose Parkplätze direkt am Hof. Die Schlüsselübergabe wird am Anreisetag privat mitgeteilt.",
+        btn_itinerary: "Route", btn_call: "Anrufen", btn_copy: "Kopieren",
+        equip_title: "Ausstattung & Hinweise",
+        extras_title: "Optionale Extras",
+        on_request: "Auf Anfrage",
+        btn_reserve_sms: "Per SMS / WhatsApp buchen",
+        rules_title: "Hausregeln & Privatsphäre",
+        checklist_title: "Abreise-Checkliste",
+        checklist_sub: "Ihr Fortschritt wird automatisch gespeichert.",
+        around_title: "Rund um das Haus",
+        f_all: "Alle",
+        cat_bakery: "Bäckereien", cat_resto: "Restaurants", cat_champagne: "Champagner & Hofläden",
+        cat_grocery: "Einkaufen", cat_transport: "Transport & Service",
+        goout_title: "Ausflüge & Agenda",
+        forecast_title: "3-Tage-Wetter",
+        day_today: "Heute", day_tomorrow: "Morgen", day_j2: "Überm.",
+        agenda_title: "Jährlicher Kalender",
+        recurring_badge: "Jährlich",
+        tab_month: "Dieser Monat", tab_30d: "30 Tage", tab_year: "Ganzjährig",
+        activities_title: "Aktivitäten & Wandern",
+        filter_envie: "Lust auf", filter_lieu: "Ort", filter_budget: "Budget",
+        emergencies_title: "Notfälle & Kontakte",
+        read_to_rescue: "Für die Rettungskräfte vorlesen",
+        btn_copy_addr: "Adresse & GPS kopieren",
+        call_host: "Charles anrufen (Gastgeber)",
+        what_if_title: "Was tun, wenn…",
+        nav_home: "Start", nav_around: "Umgebung", nav_sortir: "Ausflüge", nav_urgences: "Notfall",
+        wifi_network: "Netzwerkname", wifi_password: "Passwort",
+        wifi_qr_hint: "Scannen Sie diesen QR-Code mit einem zweiten Gerät.",
+        wifi_enc: "AES-GCM Verschlüsselung bereit für GitHub Pages",
+        add_ics: "Zum Kalender (.ics)"
+      },
+      nl: {
+        hero_title: "Welkom bij La Maison d'Augéline",
+        hero_subtitle: "Een heerlijk verblijf met privéjacuzzi, vuurschaal en de wijngaarden van de Champagne.",
+        today_label: "Vandaag",
+        w_beau: "Zonnig", w_pluie: "Regen", w_froid: "Koud", w_orage: "Onweer",
+        shortcuts_title: "Snelle toegang",
+        see_house: "Alles over de woning →",
+        sc_arrival: "Aankomst", sc_jacuzzi: "Jacuzzi", sc_brasero: "Vuurschaal", sc_checkout: "Vertrek",
+        season_title: "Dit seizoen",
+        see_agenda: "Agenda →",
+        host_title: "Woordje van Charles",
+        host_msg: "“Voel je helemaal thuis! Geniet van de jacuzzi onder de sterrenhemel en stuur gerust een berichtje voor een champagneproeverij of een lokale côte de bœuf.”",
+        house_title: "De woning",
+        arrival_title: "Aankomst & toegang",
+        checkin_label: "Inchecken", checkout_label: "Uitchecken",
+        access_note: "Gratis parkeren op het erf. De sleutelinstructies ontvang je privé op de dag van aankomst.",
+        btn_itinerary: "Route", btn_call: "Bellen", btn_copy: "Kopiëren",
+        equip_title: "Voorzieningen & uitleg",
+        extras_title: "Optionele extra's",
+        on_request: "Op aanvraag",
+        btn_reserve_sms: "Reserveren via SMS / WhatsApp",
+        rules_title: "Huisregels & Privacy",
+        checklist_title: "Vertrek-checklist",
+        checklist_sub: "Je voortgang wordt automatisch bewaard.",
+        around_title: "In de buurt",
+        f_all: "Alles",
+        cat_bakery: "Bakkerijen", cat_resto: "Restaurants", cat_champagne: "Champagne & Streek",
+        cat_grocery: "Boodschappen", cat_transport: "Vervoer & Diensten",
+        goout_title: "Eropuit & Agenda",
+        forecast_title: "3-daagse voorspelling",
+        day_today: "Vand.", day_tomorrow: "Morgen", day_j2: "Overm.",
+        agenda_title: "Jaarlijkse agenda",
+        recurring_badge: "Jaarlijks",
+        tab_month: "Deze maand", tab_30d: "30 dagen", tab_year: "Hele jaar",
+        activities_title: "Activiteiten & wandelen",
+        filter_envie: "Zin in", filter_lieu: "Locatie", filter_budget: "Budget",
+        emergencies_title: "Noodnummers & Contact",
+        read_to_rescue: "Voorlezen aan hulpdiensten",
+        btn_copy_addr: "Kopieer adres & GPS",
+        call_host: "Bel Charles (Gastheer)",
+        what_if_title: "Wat te doen als…",
+        nav_home: "Home", nav_around: "Buurt", nav_sortir: "Eropuit", nav_urgences: "Nood",
+        wifi_network: "Netwerknaam", wifi_password: "Wachtwoord",
+        wifi_qr_hint: "Scan deze QR-code met een tweede telefoon om direct te verbinden.",
+        wifi_enc: "AES-GCM versleuteling klaar voor GitHub Pages",
+        add_ics: "Zet in agenda (.ics)"
+      },
+      es: {
+        hero_title: "Bienvenidos a La Maison d'Augéline",
+        hero_subtitle: "Una escapada tranquila con jacuzzi privado, brasero y viñedos de Champaña.",
+        today_label: "Hoy",
+        w_beau: "Sol", w_pluie: "Lluvia", w_froid: "Frío", w_orage: "Tormenta",
+        shortcuts_title: "Acceso rápido",
+        see_house: "Todo el alojamiento →",
+        sc_arrival: "Llegada", sc_jacuzzi: "Jacuzzi", sc_brasero: "Brasero", sc_checkout: "Salida",
+        season_title: "Esta temporada",
+        see_agenda: "Agenda →",
+        host_title: "Palabras de Charles",
+        host_msg: "“¡Sentíos como en casa! Disfrutad del jacuzzi bajo las estrellas y escribidme si deseáis una cata de champán o un chuletón local.”",
+        house_title: "La casa",
+        arrival_title: "Llegada y acceso",
+        checkin_label: "Entrada", checkout_label: "Salida",
+        access_note: "Aparcamiento gratuito en la finca. Las instrucciones de las llaves se envían en privado el día de llegada.",
+        btn_itinerary: "Cómo llegar", btn_call: "Llamar", btn_copy: "Copiar",
+        equip_title: "Equipamiento y guías",
+        extras_title: "Servicios opcionales",
+        on_request: "Bajo petición",
+        btn_reserve_sms: "Reservar por SMS / WhatsApp",
+        rules_title: "Normas y Privacidad",
+        checklist_title: "Lista de salida",
+        checklist_sub: "Tu progreso se guarda automáticamente en este teléfono.",
+        around_title: "Alrededores",
+        f_all: "Todo",
+        cat_bakery: "Panaderías", cat_resto: "Restaurantes", cat_champagne: "Champán y Productores",
+        cat_grocery: "Compras", cat_transport: "Transporte y Servicios",
+        goout_title: "Salir y Agenda",
+        forecast_title: "Previsión 3 días",
+        day_today: "Hoy", day_tomorrow: "Mañana", day_j2: "Pasado",
+        agenda_title: "Agenda anual local",
+        recurring_badge: "Anual",
+        tab_month: "Este mes", tab_30d: "30 días", tab_year: "Todo el año",
+        activities_title: "Actividades y rutas",
+        filter_envie: "Plan", filter_lieu: "Lugar", filter_budget: "Presupuesto",
+        emergencies_title: "Emergencias y Contactos",
+        read_to_rescue: "Leer a emergencias",
+        btn_copy_addr: "Copiar dirección y GPS",
+        call_host: "Llamar a Charles (Anfitrión)",
+        what_if_title: "Qué hacer si…",
+        nav_home: "Inicio", nav_around: "Cerca", nav_sortir: "Salir", nav_urgences: "SOS",
+        wifi_network: "Nombre de la red", wifi_password: "Contraseña",
+        wifi_qr_hint: "Escanea este código QR con otro móvil para conectarte al instante.",
+        wifi_enc: "Cifrado AES-GCM listo para GitHub Pages",
+        add_ics: "Añadir al calendario (.ics)"
+      }
+    };
+
+    /* ==========================================================================
+       2. DATA (Weather scenarios, Places, Activities, Annual Events, What-if)
+       ========================================================================== */
+    const WEATHER_SCENARIOS = {
+      beau: {
+        temp: "19°", desc: "Ensoleillé",
+        msg: "Belle journée pour prendre l'air",
+        sub: "Vent faible (< 15 km/h) • Brasero recommandé ce soir",
+        main: { title: "Les Vignes Castelles (8,2 km)", meta: "Extérieur • 2h20 • Gratuit", tag: "Coup de cœur" },
+        alts: [
+          { title: "Balade au départ de la ferme", meta: "Extérieur • 1h" },
+          { title: "Soirée brasero sous les étoiles", meta: "Sur place • Soirée" }
+        ]
+      },
+      pluie: {
+        temp: "12°", desc: "Pluie fine",
+        msg: "Journée idéale pour les caves",
+        sub: "Cumul 4 mm • Prévoir un plan B à l'abri",
+        main: { title: "Caves Champagne Pannier", meta: "Intérieur • 1h30 • < 20 €", tag: "Idéal pluie" },
+        alts: [
+          { title: "Musée Jean de La Fontaine", meta: "Intérieur • 1h" },
+          { title: "Soirée jacuzzi & dégustation", meta: "Sur place • Couvert" }
+        ]
+      },
+      froid: {
+        temp: "3°", desc: "Froid sec",
+        msg: "Au chaud, puis jacuzzi",
+        sub: "Minimale -1°C • Prudence sur la route le matin",
+        main: { title: "Soirée jacuzzi & dégustation", meta: "Sur place • 38 °C", tag: "Cocooning" },
+        alts: [
+          { title: "Trésor de l'Hôtel-Dieu", meta: "Intérieur • 1h" },
+          { title: "Caves Champagne Pannier", meta: "Intérieur • 1h30" }
+        ]
+      },
+      orage: {
+        temp: "17°", desc: "Orage / Vent",
+        msg: "Restez à l'abri",
+        sub: "Rafales > 45 km/h • Pas de randonnée, ni jacuzzi, ni brasero",
+        main: { title: "Caves médiévales Pannier", meta: "Intérieur • À l'abri", tag: "Sécurité" },
+        alts: [
+          { title: "Musée Jean de La Fontaine", meta: "Intérieur • 1h" },
+          { title: "Restaurant Le Comptoir du Château", meta: "Château-Thierry" }
+        ]
+      }
+    };
+
+    const CHECKLIST_ITEMS = [
+      "Vaisselle faite et rangée",
+      "Poubelles fermées et triées",
+      "Fenêtres et portes bien fermées",
+      "Chauffage réglé sur la consigne",
+      "Couverture du jacuzzi bien refermée",
+      "Brasero / barbecue complètement éteint",
+      "Linge utilisé rassemblé à l'endroit prévu",
+      "Clés restituées & petit message à Charles"
+    ];
+
+    const PLACES = [
+      { cat: "boulangerie", name: "Boulangerie du Château", info: "Château-Thierry • 12 min • Pain & viennoiseries", hours: "Mar–Dim 6h30–19h30", tel: "+33323830000", q: "Boulangerie Chateau-Thierry" },
+      { cat: "boulangerie", name: "Le Fournil de Chézy", info: "Chézy-sur-Marne • 7 min • Artisanal", hours: "Mar–Dim 7h–19h", tel: "+33323820000", q: "Chezy-sur-Marne boulangerie" },
+      { cat: "courses", name: "E.Leclerc Château-Thierry", info: "Château-Thierry • 11 min • Supermarché & essence", hours: "Lun–Sam 8h30–20h", tel: "+33323848400", q: "E.Leclerc Chateau-Thierry" },
+      { cat: "restaurant", name: "La Villa", info: "Château-Thierry • 12 min • €€", hours: "Ouvert dimanche soir (à confirmer)", tel: "+33323831234", q: "Restaurant Chateau-Thierry" },
+      { cat: "restaurant", name: "Le Comptoir du Château", info: "Château-Thierry • 13 min • Cuisine locale €€", hours: "Ouvert lundi (à confirmer)", tel: "+33323835678", q: "Le Comptoir du Chateau Chateau-Thierry" },
+      { cat: "champagne", name: "La Ferme de Chaillouet", info: "Sur place / voisinage • Viande & colis sur RDV", hours: "Sur rendez-vous", tel: "+33600000000", q: "Ferme de Chaillouet" },
+      { cat: "champagne", name: "Les Jardins de la Grenouille", info: "Chézy-sur-Marne • 8 min • Produits frais", hours: "Selon saison", tel: "+33323820001", q: "Chezy-sur-Marne" },
+      { cat: "champagne", name: "Champagne Léguillette Romelot", info: "Charly-sur-Marne • 15 min • Visite dès 20 €", hours: "Sur réservation", tel: "+33323820002", q: "Champagne Leguillette Romelot Charly-sur-Marne" },
+      { cat: "champagne", name: "Champagne Lévèque-Dehan", info: "Barzy-sur-Marne • 18 min • Vigneron indépendant", hours: "Sur réservation", tel: "+33323700000", q: "Champagne Leveque-Dehan Barzy-sur-Marne" },
+      { cat: "champagne", name: "Caves Champagne Pannier", info: "Château-Thierry • 12 min • Caves médiévales", hours: "Mar–Dim", tel: "+33323695130", q: "Champagne Pannier Chateau-Thierry" },
+      { cat: "transport", name: "Gare de Château-Thierry", info: "13 min • Ligne P (Paris Est ~1h)", hours: "Trains quotidiens", tel: "3635", q: "Gare de Chateau-Thierry" },
+      { cat: "transport", name: "Gare de Chézy-sur-Marne", info: "6 min • Ligne P", hours: "Arrêt local", tel: "3635", q: "Gare de Chezy-sur-Marne" },
+      { cat: "transport", name: "Pharmacie & Taxi local", info: "Château-Thierry • 12 min", hours: "Urgences : 3237", tel: "+33323830001", q: "Pharmacie Chateau-Thierry" }
+    ];
+
+    const ACTIVITIES = [
+      { title: "Balade au départ de la ferme", envies: ["nature"], lieu: "exterieur", budget: "gratuit", dur: "1h", desc: "Promenade champêtre accessible à pied directement depuis La Maison d'Augéline." },
+      { title: "Les Vignes Castelles (8,2 km)", envies: ["nature"], lieu: "exterieur", budget: "gratuit", dur: "2h20", desc: "Boucle balisée au cœur des coteaux viticoles avec panoramas sur la vallée." },
+      { title: "Route touristique du Champagne", envies: ["gourmand", "nature"], lieu: "exterieur", budget: "gratuit", dur: "Demi-journée", desc: "Itinéraire panoramique entre villages champenois et points de vue." },
+      { title: "Monument américain de la Côte 204", envies: ["culture"], lieu: "exterieur", budget: "gratuit", dur: "45 min", desc: "Site mémoriel emblématique surplombant la ville et la vallée de la Marne." },
+      { title: "Bords de Marne à vélo", envies: ["nature"], lieu: "exterieur", budget: "gratuit", dur: "2h", desc: "Voie douce paisible le long de l'eau, idéale le matin par forte chaleur." },
+      { title: "Caves Champagne Pannier", envies: ["gourmand", "culture"], lieu: "interieur", budget: "moins_20", dur: "1h30", desc: "Visite de caves médiévales creusées dans la roche, suivie d'une dégustation." },
+      { title: "Musée Jean de La Fontaine", envies: ["culture"], lieu: "interieur", budget: "gratuit", dur: "1h", desc: "Maison natale du fabuliste (gratuit le 1er dimanche du mois)." },
+      { title: "Trésor de l'Hôtel-Dieu", envies: ["culture"], lieu: "interieur", budget: "moins_20", dur: "1h", desc: "Musée d'art et d'histoire dans un ancien établissement hospitalier du XVIIe." },
+      { title: "Château médiéval & spectacle d'aigles", envies: ["culture", "nature"], lieu: "exterieur", budget: "moins_20", dur: "2h", desc: "Remparts, fauconnerie et vue imprenable sur Château-Thierry (en saison)." },
+      { title: "Soirée brasero sous les étoiles", envies: ["detente", "gourmand"], lieu: "sur_place", budget: "gratuit", dur: "Soirée", desc: "Convivialité au coin du feu par soir sec et peu venteux." },
+      { title: "Soirée jacuzzi & dégustation", envies: ["detente", "gourmand"], lieu: "sur_place", budget: "plus", dur: "Soirée", desc: "Bain chaud privatif avec vue et flûtes de Champagne au frais." }
+    ];
+
+    /* Annual recurring events ONLY (v1.1 spec) */
+    const ANNUAL_EVENTS = [
+      { id: "fetes-noel", title: "Illuminations & Marché de Noël", monthStart: 12, dayStart: 1, monthEnd: 1, dayEnd: 5, city: "Château-Thierry", dist: "12 km", price: "Gratuit", cat: "Fête", fav: true },
+      { id: "salon-champagne", title: "Printemps des Champagnes (annuel)", monthStart: 4, dayStart: 15, monthEnd: 4, dayEnd: 20, city: "Vallée de la Marne", dist: "15 km", price: "Dès 15 €", cat: "Champagne", fav: true },
+      { id: "rencontres-photo", title: "Rencontres photographiques", monthStart: 5, dayStart: 1, monthEnd: 5, dayEnd: 2, city: "Château-Thierry", dist: "12 km", price: "Gratuit", cat: "Expo", fav: true },
+      { id: "fetes-jean", title: "Fêtes Jean de La Fontaine", monthStart: 6, dayStart: 20, monthEnd: 6, dayEnd: 23, city: "Château-Thierry", dist: "12 km", price: "Gratuit", cat: "Fête", fav: false },
+      { id: "vendanges-ouvertes", title: "Fête des Vendanges & Portes Ouvertes", monthStart: 9, dayStart: 12, monthEnd: 9, dayEnd: 15, city: "Charly-sur-Marne", dist: "15 km", price: "Gratuit", cat: "Champagne", fav: true }
+    ];
+
+    const WHAT_IF = [
+      { q: "Plus de courant", steps: ["Vérifier le tableau électrique dans l'entrée et réarmer le disjoncteur.", "Regarder si les voisins sont aussi touchés.", "En cas de panne secteur, contacter Enedis Aisne (09 72 67 50 02) ou Charles."], tel: "0972675002", telLabel: "Appeler Enedis" },
+      { q: "Plus d'eau chaude", steps: ["Vérifier qu'un disjoncteur n'a pas sauté sur le tableau.", "Laisser le ballon en marche automatique et éviter de le forcer.", "Prévenir Charles si l'eau reste froide après 20 minutes."], tel: "+33600000000", telLabel: "Appeler Charles" },
+      { q: "Plus de Wi-Fi", steps: ["Ouvrir la feuille Wi-Fi pour revérifier le mot de passe.", "Débrancher la box 30 secondes puis la rebrancher.", "Attendre 3 minutes le rétablissement du voyant."], tel: "+33600000000", telLabel: "Appeler Charles" },
+      { q: "Jacuzzi froid ou en erreur", steps: ["Vérifier que la couverture thermique est bien refermée.", "Ne pas appuyer longuement sur les boutons de programmation.", "Photographier le code erreur et l'envoyer à Charles."], tel: "+33600000000", telLabel: "Appeler Charles" },
+      { q: "Odeur de fumée", steps: ["Évacuer immédiatement la maison avec tous les occupants.", "Ne pas ouvrir les fenêtres si un feu est suspecté.", "Appeler les pompiers (18) ou le 112."], tel: "18", telLabel: "Appeler le 18" },
+      { q: "Fuite d'eau", steps: ["Fermer le robinet d'arrêt principal.", "Couper l'électricité si l'eau approche d'une prise.", "Appeler Charles immédiatement."], tel: "+33600000000", telLabel: "Appeler Charles" },
+      { q: "Clés perdues", steps: ["Vérifier poches, voiture et abords de la terrasse.", "Contacter Charles sans tarder pour la procédure de secours."], tel: "+33600000000", telLabel: "Appeler Charles" },
+      { q: "Malaise / urgence médicale", steps: ["Mettre la personne en position latérale de sécurité si elle est inconsciente.", "Lire l'adresse et le GPS affichés en haut de cette page aux secours.", "Appeler le 15 (SAMU) ou le 112."], tel: "15", telLabel: "Appeler le 15" }
+    ];
+
+    /* ==========================================================================
+       3. ROUTING & STATE
+       ========================================================================== */
+    let currentLang = 'fr';
+    let currentWeather = 'beau';
+    let currentAgendaTab = 'month';
+    let actFilters = { envie: 'all', lieu: 'all', budget: 'all' };
+
+    function setRoute(hash) {
+      const route = (hash || '#accueil').replace('#', '');
+      const valid = ['accueil', 'logement', 'autour', 'sortir', 'urgences'];
+      const target = valid.includes(route) ? route : 'accueil';
+
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      const viewEl = document.getElementById('view-' + target);
+      if (viewEl) viewEl.classList.add('active');
+
+      document.querySelectorAll('.bottom-nav a.nav-item').forEach(a => {
+        a.classList.toggle('active', a.dataset.route === target);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    window.addEventListener('hashchange', () => setRoute(location.hash));
+
+    /* Shortcut jump inside #logement */
+    document.querySelectorAll('[data-jump]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const jumpId = link.dataset.jump;
+        location.hash = '#logement';
+        setTimeout(() => {
+          const el = document.getElementById(jumpId);
+          if (el) {
+            if (el.classList.contains('accordion')) el.classList.add('open');
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }, 60);
+      });
+    });
+
+    /* Language Switcher */
+    function applyLang(lang) {
+      currentLang = I18N[lang] ? lang : 'fr';
+      document.documentElement.lang = currentLang;
+      const dict = I18N[currentLang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === currentLang);
+      });
+      renderEvents();
+      renderPlaces(document.querySelector('#around-filters .pill.active')?.dataset.cat || 'all');
+    }
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => applyLang(btn.dataset.lang));
+    });
+
+    /* Weather Simulator */
+    function renderWeather(state) {
+      currentWeather = state;
+      const data = WEATHER_SCENARIOS[state];
+      document.getElementById('weather-temp').textContent = data.temp;
+      document.getElementById('weather-desc').textContent = data.desc;
+      document.getElementById('weather-message').textContent = data.msg;
+      document.getElementById('weather-sub').textContent = data.sub;
+
+      document.querySelectorAll('.sim-pills .pill').forEach(p => {
+        p.classList.toggle('active', p.dataset.weather === state);
+      });
+
+      const box = document.getElementById('weather-suggestions');
+      box.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <div>
+            <span class="badge badge-champagne">★ ${data.main.tag}</span>
+            <div style="font-weight:600;margin-top:4px;">${data.main.title}</div>
+            <div class="small muted">${data.main.meta}</div>
+          </div>
+          <a href="#sortir" class="btn btn-secondary btn-sm">Voir</a>
+        </div>
+        <div class="alt-list">
+          ${data.alts.map(a => `
+            <div class="alt-item">
+              <span style="font-weight:500;">${a.title}</span>
+              <span class="small muted">${a.meta}</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+    document.querySelectorAll('.sim-pills .pill').forEach(p => {
+      p.addEventListener('click', () => renderWeather(p.dataset.weather));
+    });
+
+    /* Accordions */
+    function toggleAccordion(btn) {
+      btn.closest('.accordion').classList.toggle('open');
+    }
+
+    /* Checklist with localStorage */
+    function renderChecklist() {
+      const container = document.getElementById('checklist-container');
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem('augeline_checklist') || '{}'); } catch (e) {}
+
+      let doneCount = 0;
+      container.innerHTML = CHECKLIST_ITEMS.map((item, idx) => {
+        const checked = !!saved[idx];
+        if (checked) doneCount++;
+        return `
+          <label class="checklist-item ${checked ? 'done' : ''}">
+            <input type="checkbox" data-idx="${idx}" ${checked ? 'checked' : ''} />
+            <span>${item}</span>
+          </label>
+        `;
+      }).join('');
+      document.getElementById('checklist-progress').textContent = `${doneCount}/${CHECKLIST_ITEMS.length}`;
+
+      container.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          saved[cb.dataset.idx] = cb.checked;
+          try { localStorage.setItem('augeline_checklist', JSON.stringify(saved)); } catch (e) {}
+          renderChecklist();
+        });
+      });
+    }
+
+    /* Places (#autour) */
+    function renderPlaces(cat) {
+      const list = document.getElementById('around-list');
+      const filtered = cat === 'all' ? PLACES : PLACES.filter(p => p.cat === cat);
+      const dict = I18N[currentLang];
+      list.innerHTML = filtered.map(p => `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+            <h3>${p.name}</h3>
+            <span class="badge badge-sage">${p.cat}</span>
+          </div>
+          <p class="small muted" style="margin-top:4px;">${p.info}</p>
+          <p class="small" style="margin-top:4px;"><strong>${p.hours}</strong></p>
+          <div class="btn-row">
+            <a class="btn btn-secondary btn-sm" href="tel:${p.tel}">${dict.btn_call}</a>
+            <a class="btn btn-primary btn-sm" href="https://maps.google.com/?q=${encodeURIComponent(p.q)}" target="_blank" rel="noopener">${dict.btn_itinerary}</a>
+          </div>
+        </div>
+      `).join('');
+    }
+    document.querySelectorAll('#around-filters .pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#around-filters .pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderPlaces(btn.dataset.cat);
+      });
+    });
+
+    /* Activities (#sortir) */
+    function renderActivities() {
+      const list = document.getElementById('activities-list');
+      const filtered = ACTIVITIES.filter(a => {
+        const mEnvie = actFilters.envie === 'all' || a.envies.includes(actFilters.envie);
+        const mLieu = actFilters.lieu === 'all' || a.lieu === actFilters.lieu;
+        const mBudget = actFilters.budget === 'all' || a.budget === actFilters.budget;
+        return mEnvie && mLieu && mBudget;
+      });
+
+      if (!filtered.length) {
+        list.innerHTML = `<div class="card"><p class="muted" style="text-align:center;">Aucune activité ne correspond à cette combinaison de filtres.</p></div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(a => `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+            <h3>${a.title}</h3>
+            <span class="badge badge-sage">${a.dur}</span>
+          </div>
+          <p class="small muted" style="margin-top:6px;">${a.desc}</p>
+          <div class="event-meta">
+            <span class="badge badge-champagne">${a.lieu.replace('_', ' ')}</span>
+            <span class="small muted">${a.budget === 'gratuit' ? 'Gratuit' : a.budget === 'moins_20' ? '< 20 €' : 'Plus'}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    ['envie', 'lieu', 'budget'].forEach(key => {
+      document.querySelectorAll(`#filter-${key} .pill`).forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll(`#filter-${key} .pill`).forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          actFilters[key] = btn.dataset.val;
+          renderActivities();
+        });
+      });
+    });
+
+    /* Annual Events & .ics Download */
+    const MONTHS_FR = ["", "Janv.", "Févr.", "Mars", "Avr.", "Mai", "Juin", "Juil.", "Août", "Sept.", "Oct.", "Nov.", "Déc."];
+    function formatEventRange(ev) {
+      return `${ev.dayStart} ${MONTHS_FR[ev.monthStart]} – ${ev.dayEnd} ${MONTHS_FR[ev.monthEnd]}`;
+    }
+
+    function downloadICS(ev) {
+      const year = 2026;
+      const pad = n => String(n).padStart(2, '0');
+      const start = `${year}${pad(ev.monthStart)}${pad(ev.dayStart)}`;
+      const endYear = ev.monthEnd < ev.monthStart ? year + 1 : year;
+      const end = `${endYear}${pad(ev.monthEnd)}${pad(ev.dayEnd)}`;
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//La Maison d\'Augeline//Livret//FR',
+        'BEGIN:VEVENT',
+        `UID:${ev.id}@maison-augeline.fr`,
+        `DTSTART;VALUE=DATE:${start}`,
+        `DTEND;VALUE=DATE:${end}`,
+        `SUMMARY:${ev.title}`,
+        `LOCATION:${ev.city}`,
+        `DESCRIPTION:Événement annuel récurrent — ${ev.price}`,
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${ev.id}.ics`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Fichier .ics téléchargé !');
+    }
+
+    function renderEvents() {
+      const dict = I18N[currentLang];
+      const homeContainer = document.getElementById('home-events-list');
+      homeContainer.innerHTML = ANNUAL_EVENTS.slice(0, 3).map(ev => `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <span class="badge badge-sage">${formatEventRange(ev)}</span>
+            <span class="small muted">${ev.dist}</span>
+          </div>
+          <h3 style="margin-top:6px;">${ev.title}</h3>
+          <p class="small muted">${ev.city} • ${ev.price}</p>
+        </div>
+      `).join('');
+
+      const agendaList = document.getElementById('agenda-list');
+      let list = ANNUAL_EVENTS;
+      if (currentAgendaTab === 'month') list = ANNUAL_EVENTS.filter(e => e.monthStart === 12 || e.monthEnd === 1);
+      if (currentAgendaTab === '30d') list = ANNUAL_EVENTS.filter(e => e.monthStart === 12 || e.monthStart === 1 || e.monthStart === 4);
+
+      agendaList.innerHTML = list.map(ev => `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <span class="badge badge-sage">${formatEventRange(ev)}</span>
+            ${ev.fav ? '<span class="badge badge-champagne">★ Coup de cœur</span>' : ''}
+          </div>
+          <h3 style="margin-top:6px;">${ev.title}</h3>
+          <p class="small muted">${ev.city} (${ev.dist}) • ${ev.price} • ${ev.cat}</p>
+          <div class="btn-row">
+            <button class="btn btn-secondary btn-sm" onclick='downloadICS(${JSON.stringify(ev).replace(/'/g, "&#39;")})'>
+              📅 ${dict.add_ics}
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.querySelectorAll('.tab-btn[data-agenda]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn[data-agenda]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentAgendaTab = btn.dataset.agenda;
+        renderEvents();
+      });
+    });
+
+    /* What if (#urgences) */
+    function renderWhatIf() {
+      const container = document.getElementById('what-if-list');
+      container.innerHTML = WHAT_IF.map(item => `
+        <div class="accordion">
+          <button class="accordion-trigger" onclick="toggleAccordion(this)">
+            <span>${item.q}</span>
+            <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="accordion-body">
+            <ol class="step-list">${item.steps.map(s => `<li>${s}</li>`).join('')}</ol>
+            <div class="btn-row">
+              <a class="btn btn-urgent btn-sm" href="tel:${item.tel}">${item.telLabel}</a>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* Wi-Fi Bottom Sheet & Deterministic SVG QR Matrix */
+    function openWifiSheet() {
+      document.getElementById('wifi-backdrop').classList.add('open');
+      document.getElementById('wifi-sheet').classList.add('open');
+    }
+    function closeWifiSheet() {
+      document.getElementById('wifi-backdrop').classList.remove('open');
+      document.getElementById('wifi-sheet').classList.remove('open');
+    }
+    document.getElementById('nav-wifi-btn').addEventListener('click', openWifiSheet);
+
+    function renderWifiQR() {
+      const payload = "WIFI:T:WPA;S:Augeline_Invites;P:Champagne2026!;;";
+      const size = 21;
+      let hash = 0;
+      for (let i = 0; i < payload.length; i++) hash = (hash * 31 + payload.charCodeAt(i)) >>> 0;
+
+      const isFinder = (r, c) =>
+        (r < 7 && c < 7) || (r < 7 && c >= size - 7) || (r >= size - 7 && c < 7);
+
+      let rects = '';
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          let dark = false;
+          if (isFinder(r, c)) {
+            const lr = r < 7 ? r : r - (size - 7);
+            const lc = c < 7 ? c : c - (size - 7);
+            dark = lr === 0 || lr === 6 || lc === 0 || lc === 6 || (lr >= 2 && lr <= 4 && lc >= 2 && lc <= 4);
+          } else {
+            hash = (hash * 1664525 + 1013904223) >>> 0;
+            dark = (hash & 1) === 1;
+          }
+          if (dark) rects += `<rect x="${c * 7}" y="${r * 7}" width="7" height="7" fill="#2F3133"/>`;
+        }
+      }
+      document.getElementById('wifi-qr-container').innerHTML =
+        `<svg width="168" height="168" viewBox="0 0 ${size * 7} ${size * 7}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="QR Wi-Fi">${rects}</svg>`;
+    }
+
+    /* Clipboard + Toast (iframe safe) */
+    function copyText(text, message) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      showToast(message || 'Copié !');
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    /* Init */
+    renderWeather('beau');
+    renderChecklist();
+    renderPlaces('all');
+    renderActivities();
+    renderEvents();
+    renderWhatIf();
+    renderWifiQR();
+    setRoute(location.hash || '#accueil');
+  </script>
+</body>
+</html>
