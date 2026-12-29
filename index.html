@@ -801,6 +801,133 @@
       flex-shrink: 0;
     }
 
+
+    /* ==================== REVIEW / ANNOTATION MODE ==================== */
+    .review-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 251, 244, 0.92);
+      backdrop-filter: blur(8px);
+      color: var(--color-sage-dark);
+      border: 1px solid rgba(79, 97, 72, 0.25);
+      border-radius: var(--radius-pill);
+      padding: 6px 12px;
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 30px;
+      transition: all 0.18s ease;
+    }
+    .review-toggle-btn.active {
+      background: var(--color-urgent);
+      color: #FFFBF4;
+      border-color: var(--color-urgent);
+    }
+    body.review-mode .app-shell {
+      padding-bottom: calc(var(--nav-height) + var(--safe-bottom) + 112px);
+    }
+    .review-note-btn {
+      display: none;
+      margin-top: 10px;
+      width: 100%;
+      min-height: 38px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px dashed var(--color-sage-dark);
+      background: var(--color-sage-soft);
+      color: var(--color-sage-dark);
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    body.review-mode .review-note-btn {
+      display: inline-flex;
+    }
+    body.review-mode .card.has-review,
+    body.review-mode .accordion.has-review {
+      outline: 2px solid var(--color-champagne);
+      outline-offset: -2px;
+    }
+    .review-dock {
+      display: none;
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--nav-height) + var(--safe-bottom) + 8px);
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 496px;
+      background: #2F3133;
+      color: #FFFBF4;
+      border-radius: 16px;
+      padding: 10px 12px;
+      z-index: 50;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.24);
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    body.review-mode .review-dock {
+      display: flex;
+    }
+    .review-dock-count {
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .review-dock-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .review-dock-btn {
+      border: none;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 36px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .review-dock-btn.sms {
+      background: var(--color-champagne);
+      color: #2F3133;
+    }
+    .review-dock-btn.ghost {
+      background: rgba(255,251,244,0.14);
+      color: #FFFBF4;
+    }
+    .review-textarea {
+      width: 100%;
+      min-height: 92px;
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      background: var(--color-bg);
+      color: var(--color-text);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      padding: 10px 12px;
+      margin: 8px 0 12px;
+      resize: vertical;
+    }
+    .review-item-card {
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+
   </style>
 </head>
 <body>
@@ -816,7 +943,9 @@
         />
         <div class="hero-overlay">
           <div class="hero-top">
-
+            <button type="button" id="review-mode-btn" class="review-toggle-btn" onclick="toggleReviewMode()" aria-pressed="false">
+              ✏️ <span id="review-mode-label">Mode retour</span>
+            </button>
             <div class="lang-switcher" role="group" aria-label="Langue">
               <button class="lang-btn active" data-lang="fr">FR</button>
               <button class="lang-btn" data-lang="en">EN</button>
@@ -1346,6 +1475,50 @@
         </div>
       </div>
     </div>
+
+
+    <!-- ==================== REVIEW DOCK & SHEET ==================== -->
+    <div id="review-dock" class="review-dock" role="region" aria-label="Barre de relecture Charles">
+      <span id="review-count-label" class="review-dock-count">0 remarque</span>
+      <div class="review-dock-actions">
+        <button type="button" class="review-dock-btn ghost" onclick="openReviewSheet()">Voir / SMS</button>
+        <a id="review-sms-direct" class="review-dock-btn sms" href="sms:+33609162484">Envoyer SMS</a>
+      </div>
+    </div>
+
+    <div id="review-backdrop" class="sheet-backdrop" onclick="closeReviewSheet()"></div>
+    <section id="review-sheet" class="bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="review-sheet-title">
+      <div class="sheet-handle"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h2 id="review-sheet-title">Retours de Charles</h2>
+        <button class="btn btn-secondary btn-sm" onclick="closeReviewSheet()" aria-label="Fermer">✕</button>
+      </div>
+
+      <form id="review-form" onsubmit="saveReviewNote(event)">
+        <label class="small muted" for="review-section-input">Section concernée</label>
+        <input id="review-section-input" class="date-input" style="margin:6px 0 10px;" type="text" required placeholder="Ex. Jacuzzi, Arrivée, Champagne..." />
+
+        <label class="small muted" for="review-current-input">Texte actuel (référence)</label>
+        <input id="review-current-input" class="date-input" style="margin:6px 0 10px;" type="text" placeholder="Extrait du texte à changer" />
+
+        <label class="small muted" for="review-note-input">Modification souhaitée / remarque</label>
+        <textarea id="review-note-input" class="review-textarea" required placeholder="Ce qu'il faut modifier, ajouter ou retirer..."></textarea>
+
+        <div class="btn-row" style="margin-top:0;">
+          <button type="submit" class="btn btn-primary btn-sm">Ajouter la remarque</button>
+        </div>
+      </form>
+
+      <div id="review-list" style="margin-top:14px;"></div>
+
+      <div class="btn-row" style="margin-top:14px;">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="copyReviewRecap()">Copier le récap</button>
+        <a id="review-sheet-sms-link" class="btn btn-champagne btn-sm" href="sms:+33609162484">Envoyer SMS (+33 609162484)</a>
+      </div>
+      <div style="text-align:right;margin-top:8px;">
+        <button type="button" class="btn btn-secondary btn-sm" style="min-height:34px;font-size:0.78rem;" onclick="clearReviewNotes()">Tout effacer</button>
+      </div>
+    </section>
 
     <div id="toast" class="toast" role="status" aria-live="polite">Copié !</div>
 
@@ -2722,6 +2895,180 @@
         setTimeout(openStayModal, 700);
       }
     } catch (e) {}
+
+    /* ==========================================================================
+       7. CHARLES REVIEW / ANNOTATION MODE + SMS EXPORT (+33609162484)
+       ========================================================================== */
+    const REVIEW_SMS_PHONE = '+33609162484';
+    const REVIEW_STORAGE_KEY = 'augeline_charles_reviews_v1';
+    let reviewModeActive = false;
+    let reviewNotes = [];
+
+    function loadReviewNotes() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(REVIEW_STORAGE_KEY) || '[]');
+        reviewNotes = Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        reviewNotes = [];
+      }
+    }
+
+    function saveReviewNotesStorage() {
+      try { localStorage.setItem(REVIEW_STORAGE_KEY, JSON.stringify(reviewNotes)); } catch (e) {}
+    }
+
+    function buildReviewRecapText() {
+      if (!reviewNotes.length) {
+        return "Retour La Maison d'Augéline (Charles) : aucune remarque enregistrée.";
+      }
+      const lines = ["Retour La Maison d'Augéline (Charles) :"];
+      reviewNotes.forEach((n, idx) => {
+        const ref = n.current ? ` [Actuel: ${n.current}]` : '';
+        lines.push(`${idx + 1}. ${n.section}${ref} -> ${n.note}`);
+      });
+      return lines.join('\n');
+    }
+
+    function updateReviewSMSLinks() {
+      const recap = buildReviewRecapText();
+      const encoded = encodeURIComponent(recap);
+      const href = `sms:${REVIEW_SMS_PHONE}?body=${encoded}`;
+      const dockSms = document.getElementById('review-sms-direct');
+      const sheetSms = document.getElementById('review-sheet-sms-link');
+      if (dockSms) dockSms.href = href;
+      if (sheetSms) sheetSms.href = href;
+    }
+
+    function updateReviewUI() {
+      const count = reviewNotes.length;
+      const countEl = document.getElementById('review-count-label');
+      if (countEl) countEl.textContent = `${count} remarque${count > 1 ? 's' : ''}`;
+
+      const reviewedSections = new Set(reviewNotes.map(n => n.section));
+      document.querySelectorAll('.card, .accordion').forEach(el => {
+        const sec = el.dataset.reviewSection || '';
+        el.classList.toggle('has-review', !!(sec && reviewedSections.has(sec)));
+      });
+
+      const listEl = document.getElementById('review-list');
+      if (listEl) {
+        if (!count) {
+          listEl.innerHTML = '<p class="small muted">Aucune remarque pour le moment. Utilisez les boutons « Annoter cette section » dans le livret ou ajoutez-en une ci-dessus.</p>';
+        } else {
+          listEl.innerHTML = reviewNotes.map((n, i) => `
+            <div class="review-item-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                <strong class="small">${i + 1}. ${escapeHtml(n.section)}</strong>
+                <button type="button" class="btn btn-secondary btn-sm" style="min-height:28px;padding:0 8px;font-size:0.74rem;" onclick="deleteReviewNote(${i})">Suppr.</button>
+              </div>
+              ${n.current ? `<div class="small muted" style="margin-top:3px;">Actuel : ${escapeHtml(n.current)}</div>` : ''}
+              <div class="small" style="margin-top:4px;">${escapeHtml(n.note)}</div>
+            </div>
+          `).join('');
+        }
+      }
+      updateReviewSMSLinks();
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function attachReviewButtons() {
+      const targets = document.querySelectorAll('.card, .accordion');
+      targets.forEach((el, idx) => {
+        if (el.querySelector('.review-note-btn')) return;
+        const heading = el.querySelector('h1, h2, h3, .accordion-trigger');
+        const label = heading ? heading.textContent.replace(/\s+/g, ' ').trim().slice(0, 60) : `Bloc ${idx + 1}`;
+        const snippet = (el.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 90);
+        el.dataset.reviewSection = label;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'review-note-btn';
+        btn.textContent = '✏️ Annoter cette section';
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openReviewSheet(label, snippet);
+        });
+        if (el.classList.contains('accordion')) {
+          const body = el.querySelector('.accordion-body');
+          if (body) body.appendChild(btn);
+        } else {
+          el.appendChild(btn);
+        }
+      });
+    }
+
+    function toggleReviewMode(forceState) {
+      reviewModeActive = typeof forceState === 'boolean' ? forceState : !reviewModeActive;
+      document.body.classList.toggle('review-mode', reviewModeActive);
+      const btn = document.getElementById('review-mode-btn');
+      const lbl = document.getElementById('review-mode-label');
+      if (btn) btn.classList.toggle('active', reviewModeActive);
+      if (btn) btn.setAttribute('aria-pressed', reviewModeActive ? 'true' : 'false');
+      if (lbl) lbl.textContent = reviewModeActive ? 'Quitter retour' : 'Mode retour';
+      if (reviewModeActive) {
+        attachReviewButtons();
+        updateReviewUI();
+        showToast('Mode retour activé');
+      }
+    }
+
+    function openReviewSheet(sectionName = '', currentText = '') {
+      if (!reviewModeActive) toggleReviewMode(true);
+      document.getElementById('review-section-input').value = sectionName;
+      document.getElementById('review-current-input').value = currentText;
+      document.getElementById('review-note-input').value = '';
+      updateReviewUI();
+      document.getElementById('review-backdrop').classList.add('open');
+      document.getElementById('review-sheet').classList.add('open');
+    }
+
+    function closeReviewSheet() {
+      document.getElementById('review-backdrop').classList.remove('open');
+      document.getElementById('review-sheet').classList.remove('open');
+    }
+
+    function saveReviewNote(e) {
+      e.preventDefault();
+      const section = document.getElementById('review-section-input').value.trim();
+      const current = document.getElementById('review-current-input').value.trim();
+      const note = document.getElementById('review-note-input').value.trim();
+      if (!section || !note) return;
+      reviewNotes.push({ section, current, note, ts: Date.now() });
+      saveReviewNotesStorage();
+      updateReviewUI();
+      document.getElementById('review-note-input').value = '';
+      showToast('Remarque ajoutée !');
+    }
+
+    function deleteReviewNote(idx) {
+      reviewNotes.splice(idx, 1);
+      saveReviewNotesStorage();
+      updateReviewUI();
+      showToast('Remarque supprimée');
+    }
+
+    function clearReviewNotes() {
+      reviewNotes = [];
+      saveReviewNotesStorage();
+      updateReviewUI();
+      showToast('Récap effacé');
+    }
+
+    function copyReviewRecap() {
+      copyText(buildReviewRecapText(), 'Récap copié !');
+    }
+
+    loadReviewNotes();
+    attachReviewButtons();
+    updateReviewUI();
+
   </script>
 </body>
 </html>
