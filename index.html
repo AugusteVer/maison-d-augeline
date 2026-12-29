@@ -753,6 +753,54 @@
       flex-wrap: wrap;
       margin: 6px 0 8px;
     }
+  
+    .activity-card {
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.2s ease;
+    }
+    .activity-card:hover {
+      border-color: var(--color-sage);
+    }
+    .activity-card:active {
+      transform: scale(0.99);
+    }
+    .activity-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--color-sage-dark);
+    }
+    .route-map-box {
+      border: 1px solid var(--color-border);
+      border-radius: 14px;
+      background: #F7F2E8;
+      padding: 12px;
+      margin: 12px 0;
+    }
+    .route-waypoints {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 8px;
+      font-size: 0.86rem;
+    }
+    .route-wp {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--color-text);
+    }
+    .route-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--color-sage-dark);
+      flex-shrink: 0;
+    }
+
   </style>
 </head>
 <body>
@@ -768,10 +816,7 @@
         />
         <div class="hero-overlay">
           <div class="hero-top">
-            <span class="brand-pill">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
-              Champagne • 02400
-            </span>
+
             <div class="lang-switcher" role="group" aria-label="Langue">
               <button class="lang-btn active" data-lang="fr">FR</button>
               <button class="lang-btn" data-lang="en">EN</button>
@@ -808,7 +853,7 @@
         <!-- Stay date badge -->
         <div id="stay-banner" class="card" style="margin-top:12px;display:none;padding:12px 14px;align-items:center;justify-content:space-between;gap:8px;">
           <span class="small" id="stay-banner-text"></span>
-          <button class="btn btn-secondary btn-sm" style="min-height:34px;padding:0 10px;font-size:0.78rem;" onclick="openStayModal()">Modifier</button>
+          <button class="btn btn-secondary btn-sm" style="min-height:34px;padding:0 10px;font-size:0.78rem;" onclick="openStayModal()" data-i18n="btn_modify">Modifier</button>
         </div>
 
         <!-- 2x2 Shortcuts -->
@@ -866,7 +911,7 @@
             <div>
               <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
                 <h3 data-i18n="host_title">Le mot de Charles</h3>
-                <span class="badge badge-champagne">★ Superhôte • 4,99</span>
+                
               </div>
               <p class="muted" style="font-size:0.92rem;" data-i18n="host_msg">
                 « Bienvenue chez vous ! Prenez le temps de déconnecter face aux collines, profitez du jacuzzi sous les étoiles et n'hésitez pas à me solliciter pour une dégustation de champagne ou une belle côte de bœuf locale. »
@@ -896,15 +941,15 @@
             onerror="handleImgError(this, 'Salon')"
           />
           <h2 data-i18n="arrival_title">Arrivée & accès</h2>
-          <p class="muted" style="margin-top:6px;">La Ferme de Chaillouet, 02400 Château-Thierry</p>
+          <p class="muted" style="margin-top:6px;" data-i18n="arrival_address">La Ferme de Chaillouet, 02400 Château-Thierry</p>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;">
             <div style="background:var(--color-bg);padding:10px 12px;border-radius:10px;">
               <div class="small muted" data-i18n="checkin_label">Arrivée</div>
-              <div style="font-weight:600;">Dès 16h00</div>
+              <div style="font-weight:600;" data-i18n="checkin_val">Dès 16h00</div>
             </div>
             <div style="background:var(--color-bg);padding:10px 12px;border-radius:10px;">
               <div class="small muted" data-i18n="checkout_label">Départ</div>
-              <div style="font-weight:600;">Avant 11h00</div>
+              <div style="font-weight:600;" data-i18n="checkout_val">Avant 11h00</div>
             </div>
           </div>
           <p class="small muted" style="margin-top:10px;" data-i18n="access_note">
@@ -927,7 +972,7 @@
 
           <div class="accordion open" id="acc-jacuzzi">
             <button class="accordion-trigger" onclick="toggleAccordion(this)">
-              <span class="accordion-title-wrap">🛁 <span>Jacuzzi privatif avec vue</span></span>
+              <span class="accordion-title-wrap">🛁 <span data-i18n="acc_jacuzzi_title">Jacuzzi privatif avec vue</span></span>
               <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
             <div class="accordion-body">
@@ -946,7 +991,7 @@
 
           <div class="accordion" id="acc-brasero">
             <button class="accordion-trigger" onclick="toggleAccordion(this)">
-              <span class="accordion-title-wrap">🔥 <span>Brasero</span></span>
+              <span class="accordion-title-wrap">🔥 <span data-i18n="acc_brasero_title">Brasero</span></span>
               <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
             <div class="accordion-body">
@@ -962,23 +1007,23 @@
 
           <div class="accordion" id="acc-chambre">
             <button class="accordion-trigger" onclick="toggleAccordion(this)">
-              <span class="accordion-title-wrap">🛏️ <span>Chambre & Literie</span></span>
+              <span class="accordion-title-wrap">🛏️ <span data-i18n="acc_chambre_title">Chambre & Literie</span></span>
               <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
             <div class="accordion-body">
               <img class="img-16-10" src="assets/img/chambre.jpg" alt="Chambre avec mur vert sauge" loading="lazy" onerror="handleImgError(this, 'Chambre')" />
-              <p>Chambre calme et lumineuse avec lit double grand confort, linge de lit fourni et vue dégagée sur la campagne.</p>
+              <p data-i18n="chambre_desc">Chambre calme et lumineuse avec lit double grand confort, linge de lit fourni et vue dégagée sur la campagne.</p>
             </div>
           </div>
 
           <div class="accordion" id="acc-sdb">
             <button class="accordion-trigger" onclick="toggleAccordion(this)">
-              <span class="accordion-title-wrap">🚿 <span>TV, Salle de bain & Linge</span></span>
+              <span class="accordion-title-wrap">🚿 <span data-i18n="acc_sdb_title">TV, Salle de bain & Linge</span></span>
               <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
             <div class="accordion-body">
               <img class="img-16-10" src="assets/img/sdb.jpg" alt="Salle de bain en travertin et mur noir" loading="lazy" onerror="handleImgError(this, 'Salle de bain')" />
-              <p>Télévision connectée (pensez à déconnecter vos comptes personnels au départ). Serviettes de bain, serviettes dédiées au jacuzzi, sèche-cheveux et linge de lit fournis.</p>
+              <p data-i18n="sdb_desc">Télévision connectée (pensez à déconnecter vos comptes personnels au départ). Serviettes de bain, serviettes dédiées au jacuzzi, sèche-cheveux et linge de lit fournis.</p>
             </div>
           </div>
         </section>
@@ -987,10 +1032,10 @@
           <h2 style="margin-bottom:12px;" data-i18n="extras_title">Prestations en option</h2>
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;">
-              <h3>🍾 Champagne & Dégustation</h3>
+              <h3 data-i18n="extra_champ_title">🍾 Champagne & Dégustation</h3>
               <span class="badge badge-champagne" data-i18n="on_request">Sur demande</span>
             </div>
-            <p class="muted small" style="margin-top:6px;">Bouteille de Champagne de vigneron local mise au frais ou sélection dégustation. Tarif et délai confirmés par Charles.</p>
+            <p class="muted small" style="margin-top:6px;" data-i18n="extra_champ_desc">Bouteille de Champagne de vigneron local mise au frais ou sélection dégustation. Tarif et délai confirmés par Charles.</p>
             <div class="btn-row">
               <a class="btn btn-champagne btn-sm" href="sms:+33676715609?body=Bonjour%20Charles%2C%20nous%20souhaiterions%20r%C3%A9server%20une%20d%C3%A9gustation%20%2F%20bouteille%20de%20champagne%20pour%20notre%20s%C3%A9jour.">
                 <span data-i18n="btn_reserve_sms">Réserver via SMS / WhatsApp</span>
@@ -999,10 +1044,10 @@
           </div>
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;">
-              <h3>🥩 Côte de bœuf locale</h3>
+              <h3 data-i18n="extra_beef_title">🥩 Côte de bœuf locale</h3>
               <span class="badge badge-champagne" data-i18n="on_request">Sur demande</span>
             </div>
-            <p class="muted small" style="margin-top:6px;">Viande d'élevage local idéale à préparer au brasero ou au barbecue. Commande anticipée recommandée.</p>
+            <p class="muted small" style="margin-top:6px;" data-i18n="extra_beef_desc">Viande d'élevage local idéale à préparer au brasero ou au barbecue. Commande anticipée recommandée.</p>
             <div class="btn-row">
               <a class="btn btn-champagne btn-sm" href="sms:+33676715609?body=Bonjour%20Charles%2C%20nous%20souhaiterions%20commander%20une%20c%C3%B4te%20de%20b%C5%93uf%20locale%20pour%20notre%20s%C3%A9jour.">
                 <span data-i18n="btn_reserve_sms">Réserver via SMS / WhatsApp</span>
@@ -1055,7 +1100,9 @@
           <button class="pill" data-cat="restaurant" data-i18n="cat_resto">Restaurants</button>
           <button class="pill" data-cat="champagne" data-i18n="cat_champagne">Champagne & Producteurs</button>
           <button class="pill" data-cat="courses" data-i18n="cat_grocery">Courses</button>
+          <button class="pill" data-cat="culture" data-i18n="cat_culture">Patrimoine</button>
           <button class="pill" data-cat="transport" data-i18n="cat_transport">Transports & Services</button>
+          <button class="pill" data-cat="ville" data-i18n="cat_city">Villes</button>
         </div>
         <div id="around-list" style="margin-top:12px;"></div>
       </div>
@@ -1094,7 +1141,7 @@
               <div style="font-weight:600;">--° / --°</div>
             </div>
           </div>
-          <p class="small muted" style="margin-top:8px;text-align:right;">Données : MET Norway (CC BY 4.0)</p>
+          <p class="small muted" style="margin-top:8px;text-align:right;" data-i18n="forecast_source">Données : MET Norway (CC BY 4.0)</p>
         </section>
 
         <!-- Annual Recurring Events Agenda -->
@@ -1113,31 +1160,31 @@
 
         <!-- Activities & Hikes with Filters -->
         <section class="section">
-          <h2 style="margin-bottom:10px;" data-i18n="activities_title">Activités & randonnées</h2>
+          <h2 style="margin-bottom:10px;" data-i18n="activities_title">Activités</h2>
 
           <div class="small muted" style="margin-bottom:4px;" data-i18n="filter_envie">Envie</div>
           <div class="filter-row" id="filter-envie">
             <button class="pill active" data-val="all" data-i18n="f_all">Tout</button>
-            <button class="pill" data-val="nature">Nature</button>
-            <button class="pill" data-val="gourmand">Gourmand & Champagne</button>
-            <button class="pill" data-val="culture">Culture & Histoire</button>
-            <button class="pill" data-val="detente">Détente</button>
+            <button class="pill" data-val="nature" data-i18n="envie_nature">Nature</button>
+            <button class="pill" data-val="gourmand" data-i18n="envie_gourmand">Gourmand & Champagne</button>
+            <button class="pill" data-val="culture" data-i18n="envie_culture">Culture & Histoire</button>
+            <button class="pill" data-val="detente" data-i18n="envie_detente">Détente</button>
           </div>
 
           <div class="small muted" style="margin:6px 0 4px;" data-i18n="filter_lieu">Lieu</div>
           <div class="filter-row" id="filter-lieu">
             <button class="pill active" data-val="all" data-i18n="f_all">Tout</button>
-            <button class="pill" data-val="exterieur">Extérieur</button>
-            <button class="pill" data-val="interieur">Intérieur</button>
-            <button class="pill" data-val="sur_place">Sur place</button>
+            <button class="pill" data-val="exterieur" data-i18n="lieu_exterieur">Extérieur</button>
+            <button class="pill" data-val="interieur" data-i18n="lieu_interieur">Intérieur</button>
+            <button class="pill" data-val="sur_place" data-i18n="lieu_sur_place">Sur place</button>
           </div>
 
           <div class="small muted" style="margin:6px 0 4px;" data-i18n="filter_budget">Budget</div>
           <div class="filter-row" id="filter-budget">
             <button class="pill active" data-val="all" data-i18n="f_all">Tout</button>
-            <button class="pill" data-val="gratuit">Gratuit</button>
-            <button class="pill" data-val="moins_20">&lt; 20 €</button>
-            <button class="pill" data-val="plus">Plus</button>
+            <button class="pill" data-val="gratuit" data-i18n="budget_gratuit">Gratuit</button>
+            <button class="pill" data-val="moins_20" data-i18n="budget_moins_20">&lt; 20 €</button>
+            <button class="pill" data-val="plus" data-i18n="budget_plus">Plus</button>
           </div>
 
           <div id="activities-list" style="margin-top:12px;"></div>
@@ -1169,35 +1216,35 @@
         <div class="emergency-grid">
           <a href="tel:112" class="emergency-btn urgent-primary">
             <span class="emergency-num">112</span>
-            <span class="small muted">Urgence européenne</span>
+            <span class="small muted" data-i18n="sos_112">Urgence européenne</span>
           </a>
           <a href="tel:15" class="emergency-btn urgent-primary">
             <span class="emergency-num">15</span>
-            <span class="small muted">SAMU</span>
+            <span class="small muted" data-i18n="sos_15">SAMU</span>
           </a>
           <a href="tel:18" class="emergency-btn urgent-primary">
             <span class="emergency-num">18</span>
-            <span class="small muted">Pompiers</span>
+            <span class="small muted" data-i18n="sos_18">Pompiers</span>
           </a>
           <a href="tel:17" class="emergency-btn">
             <span class="emergency-num">17</span>
-            <span class="small muted">Police / Gendarmerie</span>
+            <span class="small muted" data-i18n="sos_17">Police / Gendarmerie</span>
           </a>
           <a href="sms:114" class="emergency-btn">
             <span class="emergency-num" style="color:var(--color-sage-dark);">114</span>
-            <span class="small muted">Urgence par SMS</span>
+            <span class="small muted" data-i18n="sos_114">Urgence par SMS</span>
           </a>
           <a href="tel:0800595959" class="emergency-btn">
             <span class="emergency-num" style="font-size:1.05rem;color:var(--color-sage-dark);">0800 59 59 59</span>
-            <span class="small muted">Antipoison Lille</span>
+            <span class="small muted" data-i18n="sos_poison">Antipoison Lille</span>
           </a>
           <a href="tel:3237" class="emergency-btn">
             <span class="emergency-num" style="color:var(--color-sage-dark);">3237</span>
-            <span class="small muted">Pharmacie de garde</span>
+            <span class="small muted" data-i18n="sos_pharmacy">Pharmacie de garde</span>
           </a>
           <a href="tel:+33676715609" class="emergency-btn">
             <span class="emergency-num" style="font-size:1.02rem;color:var(--color-sage-dark);">06 76 71 56 09</span>
-            <span class="small muted">Charles (Hôte)</span>
+            <span class="small muted" data-i18n="sos_host">Charles (Hôte)</span>
           </a>
         </div>
 
@@ -1237,7 +1284,7 @@
     <section id="wifi-sheet" class="bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="wifi-sheet-title">
       <div class="sheet-handle"></div>
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-        <h2 id="wifi-sheet-title">Wi-Fi invité</h2>
+        <h2 id="wifi-sheet-title" data-i18n="wifi_title">Wi-Fi invité</h2>
         <button class="btn btn-secondary btn-sm" onclick="closeWifiSheet()" aria-label="Fermer">✕</button>
       </div>
 
@@ -1265,8 +1312,25 @@
       </div>
 
       <div id="wifi-locked" style="display:none;text-align:center;padding:12px 0;">
-        <p class="muted" style="margin-bottom:12px;">Scannez le <strong>QR code physique</strong> présent dans La Maison d'Augéline pour afficher automatiquement le réseau et le mot de passe Wi-Fi.</p>
+        <p class="muted" style="margin-bottom:12px;" data-i18n-html="wifi_locked">Scannez le <strong>QR code physique</strong> présent dans La Maison d'Augéline pour afficher automatiquement le réseau et le mot de passe Wi-Fi.</p>
       </div>
+    </section>
+
+
+    <!-- ==================== ACTIVITY DETAIL BOTTOM SHEET ==================== -->
+    <div id="activity-backdrop" class="sheet-backdrop" onclick="closeActivitySheet()"></div>
+    <section id="activity-sheet" class="bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="activity-sheet-title">
+      <div class="sheet-handle"></div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px;">
+        <div>
+          <span id="activity-sheet-badge" class="badge badge-sage">Activité</span>
+          <h2 id="activity-sheet-title" style="margin-top:6px;">—</h2>
+        </div>
+        <button class="btn btn-secondary btn-sm" onclick="closeActivitySheet()" aria-label="Fermer">✕</button>
+      </div>
+      <p id="activity-sheet-desc" class="muted" style="margin-bottom:10px;"></p>
+      <div id="activity-sheet-extra"></div>
+      <div class="btn-row" id="activity-sheet-actions"></div>
     </section>
 
     <!-- ==================== STAY DATE POPUP ==================== -->
@@ -1286,7 +1350,7 @@
     <div id="toast" class="toast" role="status" aria-live="polite">Copié !</div>
 
     <footer class="app-footer">
-      La Maison d'Augéline • <a href="https://api.met.no/" target="_blank" rel="noopener">Données météo : MET Norway</a>
+      La Maison d'Augéline • <a href="https://api.met.no/" target="_blank" rel="noopener" data-i18n="weather_source_footer">Données météo : MET Norway</a>
     </footer>
   </div>
 
@@ -1347,9 +1411,14 @@
        ========================================================================== */
     const I18N = {
       fr: {
+        page_title: "La Maison d'Augéline — Livret d'accueil",
         hero_title: "Bienvenue à La Maison d'Augéline",
         hero_subtitle: "Une parenthèse douce entre jacuzzi privatif, brasero et vignobles de Champagne.",
         today_label: "Aujourd'hui",
+        weather_loading: "Chargement de la météo…",
+        weather_sub_live: "Château-Thierry • Données en direct",
+        weather_source_footer: "Données météo : MET Norway",
+        forecast_source: "Données : MET Norway (CC BY 4.0)",
         shortcuts_title: "Accès rapide",
         see_house: "Tout le logement →",
         sc_arrival: "Arrivée", sc_jacuzzi: "Jacuzzi", sc_brasero: "Brasero", sc_checkout: "Départ",
@@ -1359,45 +1428,122 @@
         host_msg: "« Bienvenue chez vous ! Prenez le temps de déconnecter face aux collines, profitez du jacuzzi sous les étoiles et n'hésitez pas à me solliciter pour une dégustation de champagne ou une belle côte de bœuf locale. »",
         house_title: "Le logement",
         arrival_title: "Arrivée & accès",
-        checkin_label: "Arrivée", checkout_label: "Départ",
+        arrival_address: "La Ferme de Chaillouet, 02400 Château-Thierry",
+        checkin_label: "Arrivée", checkin_val: "Dès 16h00",
+        checkout_label: "Départ", checkout_val: "Avant 11h00",
         access_note: "Stationnement gratuit sur place dans la cour. Les modalités précises de remise des clés sont envoyées par message privé le jour de votre arrivée.",
         btn_itinerary: "Itinéraire", btn_call: "Appeler", btn_copy: "Copier",
+        btn_close: "Fermer", btn_modify: "Modifier", btn_see: "Voir",
         equip_title: "Équipements & notices",
+        acc_jacuzzi_title: "Jacuzzi privatif avec vue",
+        jacuzzi_steps: [
+          "Douche obligatoire avant d'entrer (sans crème ni maquillage).",
+          "Ouvrir la couverture thermique avec précaution et la replier.",
+          "Température pré-réglée à <strong>37–38 °C</strong>. Appuyer sur <em>Jets</em> pour les bulles.",
+          "Bien refermer la couverture après usage pour conserver la chaleur."
+        ],
+        jacuzzi_safety: "<strong>Sécurité jacuzzi :</strong> Déconseillé ou sur avis médical en cas de grossesse ou de problème cardiaque. Éviter après consommation d'alcool, bien s'hydrater et <strong>sortir immédiatement en cas d'orage</strong>. Aucun verre en verre dans l'eau (flûtes incassables fournies).",
+        acc_brasero_title: "Brasero",
+        brasero_steps: [
+          "Bois et allume-feux fournis à l'abri (respecter la distance de sécurité).",
+          "Éviter l'allumage en cas de vent soutenu (&gt; 20 km/h).",
+          "Ne jamais utiliser d'essence ou d'alcool à brûler.",
+          "Laisser les braises s'éteindre naturellement avant de vous coucher."
+        ],
+        acc_chambre_title: "Chambre & Literie",
+        chambre_desc: "Chambre calme et lumineuse avec lit double grand confort, linge de lit fourni et vue dégagée sur la campagne.",
+        acc_sdb_title: "TV, Salle de bain & Linge",
+        sdb_desc: "Télévision connectée (pensez à déconnecter vos comptes personnels au départ). Serviettes de bain, serviettes dédiées au jacuzzi, sèche-cheveux et linge de lit fournis.",
         extras_title: "Prestations en option",
         on_request: "Sur demande",
+        extra_champ_title: "🍾 Champagne & Dégustation",
+        extra_champ_desc: "Bouteille de Champagne de vigneron local mise au frais ou sélection dégustation. Tarif et délai confirmés par Charles.",
+        extra_champ_sms: "Bonjour Charles, nous souhaiterions réserver une dégustation / bouteille de champagne pour notre séjour.",
+        extra_beef_title: "🥩 Côte de bœuf locale",
+        extra_beef_desc: "Viande d'élevage local idéale à préparer au brasero ou au barbecue. Commande anticipée recommandée.",
+        extra_beef_sms: "Bonjour Charles, nous souhaiterions commander une côte de bœuf locale pour notre séjour.",
         btn_reserve_sms: "Réserver via SMS / WhatsApp",
         rules_title: "Règles de vie & Vie privée",
+        rules_list: [
+          "<strong>Occupation :</strong> 2 personnes maximum, pas de fêtes.",
+          "<strong>Tabac :</strong> non-fumeur à l'intérieur (cendrier en extérieur).",
+          "<strong>Ferme :</strong> merci de respecter les zones privées et les engins agricoles.",
+          "<strong>Tri des déchets :</strong> bacs dédiés et conteneur verre à proximité."
+        ],
+        privacy_callout: "<strong>Transparence caméras extérieures :</strong> Pour la sécurité du site, des caméras extérieures couvrent l'entrée / les abords. <strong>Le jacuzzi et les espaces intimes ne sont jamais filmés.</strong>",
         checklist_title: "Check-list de départ",
         checklist_sub: "Votre progression est sauvegardée automatiquement sur ce téléphone.",
+        checklist_items: [
+          "Vaisselle faite et rangée",
+          "Poubelles fermées et triées",
+          "Fenêtres et portes bien fermées",
+          "Chauffage réglé sur la consigne",
+          "Couverture du jacuzzi bien refermée",
+          "Brasero / barbecue complètement éteint",
+          "Linge utilisé rassemblé à l'endroit prévu",
+          "Clés restituées & petit message à Charles"
+        ],
         around_title: "Autour de la maison",
         f_all: "Tout",
         cat_bakery: "Boulangeries", cat_resto: "Restaurants", cat_champagne: "Champagne & Producteurs",
-        cat_grocery: "Courses", cat_transport: "Transports & Services",
+        cat_grocery: "Courses", cat_culture: "Patrimoine", cat_transport: "Transports & Services", cat_city: "Villes",
         goout_title: "Sortir & Agenda",
         forecast_title: "Météo 3 jours",
         day_today: "Auj.", day_tomorrow: "Demain", day_j2: "J+2",
         agenda_title: "Agenda annuel local",
         recurring_badge: "Récurrent",
         tab_stay: "Votre séjour", tab_30d: "30 jours", tab_year: "Toute l'année",
-        activities_title: "Activités & randonnées",
+        no_events_period: "Aucun événement annuel récurrent sur cette période. Consultez l'onglet « Toute l'année » pour découvrir tous les rendez-vous locaux.",
+        fav_badge: "★ Coup de cœur",
+        activities_title: "Activités",
+        no_activities_match: "Aucune activité ne correspond à cette combinaison de filtres.",
         filter_envie: "Envie", filter_lieu: "Lieu", filter_budget: "Budget",
+        envie_nature: "Nature", envie_gourmand: "Gourmand & Champagne", envie_culture: "Culture & Histoire", envie_detente: "Détente",
+        lieu_exterieur: "Extérieur", lieu_interieur: "Intérieur", lieu_sur_place: "Sur place",
+        budget_gratuit: "Gratuit", budget_moins_20: "< 20 €", budget_plus: "Plus",
         emergencies_title: "Urgences & Contacts",
         read_to_rescue: "À lire aux secours",
         btn_copy_addr: "Copier l'adresse & le GPS",
+        copied_addr: "Adresse et GPS copiés !",
+        copied_ssid: "Nom du réseau copié !",
+        copied_pass: "Mot de passe Wi-Fi copié !",
+        copied_generic: "Copié !",
+        ics_downloaded: "Fichier .ics téléchargé !",
+        dates_saved: "Dates enregistrées !",
         call_host: "Appeler Charles (+33 6 76 71 56 09)",
+        sos_112: "Urgence européenne", sos_15: "SAMU", sos_18: "Pompiers", sos_17: "Police / Gendarmerie",
+        sos_114: "Urgence par SMS", sos_poison: "Antipoison Lille", sos_pharmacy: "Pharmacie de garde", sos_host: "Charles (Hôte)",
         nav_home: "Accueil", nav_around: "Autour", nav_sortir: "Sortir", nav_urgences: "Urgences",
+        wifi_title: "Wi-Fi invité",
         wifi_network: "Nom du réseau", wifi_password: "Mot de passe",
         wifi_qr_hint: "Scannez ce QR code avec un second téléphone pour vous connecter automatiquement.",
+        wifi_locked: "Scannez le <strong>QR code physique</strong> présent dans La Maison d'Augéline pour afficher automatiquement le réseau et le mot de passe Wi-Fi.",
         add_ics: "Ajouter à mon agenda (.ics)",
         stay_modal_title: "Bienvenue !",
         stay_modal_desc: "Jusqu'à quand séjournez-vous à La Maison d'Augéline ? Nous adapterons l'agenda local à vos dates (enregistré uniquement sur votre téléphone).",
         stay_end_label: "Date de départ",
-        stay_skip: "Plus tard", stay_save: "Enregistrer"
+        stay_skip: "Plus tard", stay_save: "Enregistrer",
+        stay_banner_prefix: "Séjour jusqu'au", stay_banner_suffix: "— agenda adapté à vos dates",
+        activity_details_cta: "📍 Détails & itinéraire →",
+        activity_duration_label: "Durée estimée :", activity_budget_label: "Budget :",
+        activity_maps_cta: "Itinéraire Google Maps",
+        weather_states: {
+          beau: { msg: "Belle journée pour prendre l'air", sub: "Vent faible • Brasero recommandé ce soir", tag: "Coup de cœur" },
+          pluie: { msg: "Journée idéale pour les caves", sub: "Prévoyez un plan B à l'abri", tag: "Idéal pluie" },
+          froid: { msg: "Au chaud, puis jacuzzi", sub: "Températures fraîches • Prudence sur la route le matin", tag: "Cocooning" },
+          orage: { msg: "Restez à l'abri", sub: "Rafales ou orage • Pas d'extérieur, ni jacuzzi, ni brasero", tag: "Sécurité" }
+        },
+        wind_label: "Vent"
       },
       en: {
+        page_title: "La Maison d'Augéline — Guest Guide",
         hero_title: "Welcome to La Maison d'Augéline",
         hero_subtitle: "A peaceful getaway with private jacuzzi, fire pit and Champagne vineyards.",
         today_label: "Today",
+        weather_loading: "Loading weather…",
+        weather_sub_live: "Château-Thierry • Live data",
+        weather_source_footer: "Weather data: MET Norway",
+        forecast_source: "Data: MET Norway (CC BY 4.0)",
         shortcuts_title: "Quick access",
         see_house: "Full house guide →",
         sc_arrival: "Arrival", sc_jacuzzi: "Jacuzzi", sc_brasero: "Fire pit", sc_checkout: "Check-out",
@@ -1407,45 +1553,122 @@
         host_msg: "“Make yourselves at home! Unwind facing the hills, enjoy the jacuzzi under the stars, and feel free to message me for a Champagne tasting or a local ribeye steak.”",
         house_title: "The House",
         arrival_title: "Arrival & access",
-        checkin_label: "Check-in", checkout_label: "Check-out",
-        access_note: "Free parking on site. Exact key collection instructions are sent privately on your arrival day.",
+        arrival_address: "La Ferme de Chaillouet, 02400 Château-Thierry",
+        checkin_label: "Check-in", checkin_val: "From 4:00 PM",
+        checkout_label: "Check-out", checkout_val: "Before 11:00 AM",
+        access_note: "Free parking on site in the courtyard. Exact key collection instructions are sent privately on your arrival day.",
         btn_itinerary: "Directions", btn_call: "Call", btn_copy: "Copy",
+        btn_close: "Close", btn_modify: "Edit", btn_see: "View",
         equip_title: "Amenities & guides",
+        acc_jacuzzi_title: "Private jacuzzi with view",
+        jacuzzi_steps: [
+          "Shower required before entering (no lotions or makeup).",
+          "Lift the thermal cover carefully and fold it back.",
+          "Pre-set temperature: <strong>37–38 °C</strong>. Press <em>Jets</em> for bubbles.",
+          "Close the cover securely after use to retain heat."
+        ],
+        jacuzzi_safety: "<strong>Jacuzzi safety:</strong> Not recommended or consult a doctor if pregnant or with heart conditions. Avoid after alcohol, stay hydrated, and <strong>exit immediately during storms</strong>. No glass in the water (unbreakable flutes provided).",
+        acc_brasero_title: "Fire pit",
+        brasero_steps: [
+          "Wood and firestarters provided under cover (keep a safe distance).",
+          "Avoid lighting in strong wind (&gt; 20 km/h).",
+          "Never use gasoline or lighter fluid.",
+          "Let embers cool naturally before going to bed."
+        ],
+        acc_chambre_title: "Bedroom & Bedding",
+        chambre_desc: "Quiet, bright bedroom with a comfortable double bed, linens provided, and open countryside views.",
+        acc_sdb_title: "TV, Bathroom & Linens",
+        sdb_desc: "Smart TV (please sign out of personal accounts before departure). Bath towels, dedicated jacuzzi towels, hairdryer, and bed linens provided.",
         extras_title: "Optional extras",
         on_request: "On request",
+        extra_champ_title: "🍾 Champagne & Tasting",
+        extra_champ_desc: "Chilled bottle from a local grower or tasting selection. Pricing and timing confirmed by Charles.",
+        extra_champ_sms: "Hello Charles, we would like to book a Champagne tasting / bottle for our stay.",
+        extra_beef_title: "🥩 Local ribeye steak",
+        extra_beef_desc: "Local farm-raised beef ideal for the fire pit or grill. Advance order recommended.",
+        extra_beef_sms: "Hello Charles, we would like to order a local ribeye steak for our stay.",
         btn_reserve_sms: "Book via SMS / WhatsApp",
         rules_title: "House rules & Privacy",
+        rules_list: [
+          "<strong>Occupancy:</strong> 2 guests max, no parties.",
+          "<strong>Smoking:</strong> non-smoking indoors (ashtray outside).",
+          "<strong>Farm:</strong> please respect private areas and farm machinery.",
+          "<strong>Recycling:</strong> dedicated bins and glass container nearby."
+        ],
+        privacy_callout: "<strong>Exterior camera transparency:</strong> For site security, exterior cameras cover the entrance/surroundings. <strong>The jacuzzi and private spaces are never filmed.</strong>",
         checklist_title: "Check-out checklist",
         checklist_sub: "Your progress is saved automatically on this phone.",
+        checklist_items: [
+          "Dishes washed and put away",
+          "Trash closed and sorted",
+          "Windows and doors closed",
+          "Heating set as instructed",
+          "Jacuzzi cover closed securely",
+          "Fire pit / grill completely out",
+          "Used linens gathered in the designated spot",
+          "Keys returned & quick message to Charles"
+        ],
         around_title: "Around the house",
         f_all: "All",
         cat_bakery: "Bakeries", cat_resto: "Restaurants", cat_champagne: "Champagne & Local",
-        cat_grocery: "Groceries", cat_transport: "Transport & Services",
+        cat_grocery: "Groceries", cat_culture: "Heritage", cat_transport: "Transport & Services", cat_city: "Towns",
         goout_title: "Explore & Agenda",
         forecast_title: "3-day forecast",
         day_today: "Today", day_tomorrow: "Tomorrow", day_j2: "Day+2",
         agenda_title: "Annual local agenda",
         recurring_badge: "Recurring",
         tab_stay: "Your stay", tab_30d: "30 days", tab_year: "All year",
-        activities_title: "Activities & hikes",
+        no_events_period: "No recurring annual events in this period. Check the “All year” tab to see all local dates.",
+        fav_badge: "★ Top pick",
+        activities_title: "Activities",
+        no_activities_match: "No activities match this filter combination.",
         filter_envie: "Mood", filter_lieu: "Setting", filter_budget: "Budget",
+        envie_nature: "Nature", envie_gourmand: "Food & Champagne", envie_culture: "Culture & History", envie_detente: "Relaxation",
+        lieu_exterieur: "Outdoors", lieu_interieur: "Indoors", lieu_sur_place: "On site",
+        budget_gratuit: "Free", budget_moins_20: "< €20", budget_plus: "Higher",
         emergencies_title: "Emergencies & Contacts",
         read_to_rescue: "Read to emergency services",
         btn_copy_addr: "Copy address & GPS",
+        copied_addr: "Address & GPS copied!",
+        copied_ssid: "Network name copied!",
+        copied_pass: "Wi-Fi password copied!",
+        copied_generic: "Copied!",
+        ics_downloaded: ".ics file downloaded!",
+        dates_saved: "Dates saved!",
         call_host: "Call Charles (+33 6 76 71 56 09)",
+        sos_112: "European emergency", sos_15: "Medical (SAMU)", sos_18: "Fire brigade", sos_17: "Police",
+        sos_114: "Emergency SMS", sos_poison: "Poison control Lille", sos_pharmacy: "On-call pharmacy", sos_host: "Charles (Host)",
         nav_home: "Home", nav_around: "Around", nav_sortir: "Explore", nav_urgences: "SOS",
+        wifi_title: "Guest Wi-Fi",
         wifi_network: "Network name", wifi_password: "Password",
         wifi_qr_hint: "Scan this QR code with another phone to join automatically.",
+        wifi_locked: "Scan the <strong>physical QR code</strong> inside La Maison d'Augéline to display the Wi-Fi network and password.",
         add_ics: "Add to calendar (.ics)",
         stay_modal_title: "Welcome!",
         stay_modal_desc: "Until when are you staying at La Maison d'Augéline? We'll match local events to your dates (stored locally on your phone only).",
         stay_end_label: "Check-out date",
-        stay_skip: "Later", stay_save: "Save"
+        stay_skip: "Later", stay_save: "Save",
+        stay_banner_prefix: "Stay until", stay_banner_suffix: "— agenda matched to your dates",
+        activity_details_cta: "📍 Details & directions →",
+        activity_duration_label: "Estimated duration:", activity_budget_label: "Budget:",
+        activity_maps_cta: "Google Maps directions",
+        weather_states: {
+          beau: { msg: "Great day to head out", sub: "Light wind • Fire pit recommended tonight", tag: "Top pick" },
+          pluie: { msg: "Ideal day for cellars", sub: "Plan an indoor backup", tag: "Rain pick" },
+          froid: { msg: "Stay warm, then jacuzzi", sub: "Cool temperatures • Drive carefully in the morning", tag: "Cozy" },
+          orage: { msg: "Stay indoors", sub: "Gusts or storm • No outdoors, jacuzzi, or fire pit", tag: "Safety" }
+        },
+        wind_label: "Wind"
       },
       de: {
+        page_title: "La Maison d'Augéline — Gästeführer",
         hero_title: "Willkommen in La Maison d'Augéline",
         hero_subtitle: "Eine Auszeit zwischen privatem Jacuzzi, Feuerschale und den Weinbergen der Champagne.",
         today_label: "Heute",
+        weather_loading: "Wetter wird geladen…",
+        weather_sub_live: "Château-Thierry • Live-Daten",
+        weather_source_footer: "Wetterdaten: MET Norway",
+        forecast_source: "Daten: MET Norway (CC BY 4.0)",
         shortcuts_title: "Schnellzugriff",
         see_house: "Alles zur Unterkunft →",
         sc_arrival: "Anreise", sc_jacuzzi: "Jacuzzi", sc_brasero: "Feuerschale", sc_checkout: "Abreise",
@@ -1455,45 +1678,122 @@
         host_msg: "„Fühlen Sie sich wie zu Hause! Genießen Sie den Jacuzzi unter den Sternen und melden Sie sich gerne für eine Champagner-Verkostung oder ein lokales Côte de Bœuf.“",
         house_title: "Die Unterkunft",
         arrival_title: "Anreise & Zugang",
-        checkin_label: "Check-in", checkout_label: "Check-out",
+        arrival_address: "La Ferme de Chaillouet, 02400 Château-Thierry",
+        checkin_label: "Check-in", checkin_val: "Ab 16:00 Uhr",
+        checkout_label: "Check-out", checkout_val: "Bis 11:00 Uhr",
         access_note: "Kostenlose Parkplätze direkt am Hof. Die Schlüsselübergabe wird am Anreisetag privat mitgeteilt.",
         btn_itinerary: "Route", btn_call: "Anrufen", btn_copy: "Kopieren",
+        btn_close: "Schließen", btn_modify: "Ändern", btn_see: "Ansehen",
         equip_title: "Ausstattung & Hinweise",
+        acc_jacuzzi_title: "Privater Jacuzzi mit Aussicht",
+        jacuzzi_steps: [
+          "Vorheriges Duschen ist Pflicht (ohne Creme oder Make-up).",
+          "Thermoabdeckung vorsichtig öffnen und zurückklappen.",
+          "Voreingestellte Temperatur: <strong>37–38 °C</strong>. Für Blasen <em>Jets</em> drücken.",
+          "Nach Gebrauch gut schließen, um die Wärme zu halten."
+        ],
+        jacuzzi_safety: "<strong>Jacuzzi-Sicherheit:</strong> Bei Schwangerschaft oder Herzproblemen nicht empfohlen bzw. ärztlich abklären. Nach Alkohol vermeiden, ausreichend trinken und <strong>bei Gewitter sofort aussteigen</strong>. Kein Glas im Wasser.",
+        acc_brasero_title: "Feuerschale",
+        brasero_steps: [
+          "Holz und Anzünder stehen geschützt bereit (Sicherheitsabstand einhalten).",
+          "Bei starkem Wind (&gt; 20 km/h) nicht anzünden.",
+          "Niemals Benzin oder Spiritus verwenden.",
+          "Glut vor dem Schlafengehen natürlich abkühlen lassen."
+        ],
+        acc_chambre_title: "Schlafzimmer & Bettwäsche",
+        chambre_desc: "Ruhiges, helles Schlafzimmer mit komfortablem Doppelbett, Bettwäsche inklusive und freiem Blick ins Grüne.",
+        acc_sdb_title: "TV, Bad & Wäsche",
+        sdb_desc: "Smart-TV (bitte vor Abreise von persönlichen Konten abmelden). Handtücher, Jacuzzi-Tücher, Föhn und Bettwäsche vorhanden.",
         extras_title: "Optionale Extras",
         on_request: "Auf Anfrage",
+        extra_champ_title: "🍾 Champagner & Verkostung",
+        extra_champ_desc: "Gekühlte Flasche vom lokalen Winzer oder Verkostungsauswahl. Preis und Zeit nach Absprache mit Charles.",
+        extra_champ_sms: "Hallo Charles, wir möchten eine Champagner-Verkostung / Flasche für unseren Aufenthalt reservieren.",
+        extra_beef_title: "🥩 Lokales Côte de Bœuf",
+        extra_beef_desc: "Regionales Rindfleisch ideal für Feuerschale oder Grill. Vorbestellung empfohlen.",
+        extra_beef_sms: "Hallo Charles, wir möchten ein lokales Côte de Bœuf für unseren Aufenthalt bestellen.",
         btn_reserve_sms: "Per SMS / WhatsApp buchen",
         rules_title: "Hausregeln & Privatsphäre",
+        rules_list: [
+          "<strong>Belegung:</strong> maximal 2 Personen, keine Partys.",
+          "<strong>Rauchen:</strong> drinnen Nichtraucher (Ascher draußen).",
+          "<strong>Hof:</strong> bitte Privatbereiche und Landmaschinen respektieren.",
+          "<strong>Mülltrennung:</strong> getrennte Tonnen und Glascontainer in der Nähe."
+        ],
+        privacy_callout: "<strong>Transparenz Außenkameras:</strong> Zur Sicherheit überwachen Außenkameras Einfahrt/Umfeld. <strong>Jacuzzi und Privatsphäre werden niemals gefilmt.</strong>",
         checklist_title: "Abreise-Checkliste",
         checklist_sub: "Ihr Fortschritt wird automatisch gespeichert.",
+        checklist_items: [
+          "Geschirr gespült und eingeräumt",
+          "Müll geschlossen und getrennt",
+          "Fenster und Türen geschlossen",
+          "Heizung wie vorgegeben eingestellt",
+          "Jacuzzi-Abdeckung geschlossen",
+          "Feuerschale / Grill vollständig erloschen",
+          "Benutzte Wäsche am vorgesehenen Platz gesammelt",
+          "Schlüssel abgegeben & kurze Nachricht an Charles"
+        ],
         around_title: "Rund um das Haus",
         f_all: "Alle",
         cat_bakery: "Bäckereien", cat_resto: "Restaurants", cat_champagne: "Champagner & Hofläden",
-        cat_grocery: "Einkaufen", cat_transport: "Transport & Service",
+        cat_grocery: "Einkaufen", cat_culture: "Kultur & Erbe", cat_transport: "Transport & Service", cat_city: "Städte",
         goout_title: "Ausflüge & Agenda",
         forecast_title: "3-Tage-Wetter",
         day_today: "Heute", day_tomorrow: "Morgen", day_j2: "Überm.",
         agenda_title: "Jährlicher Kalender",
         recurring_badge: "Jährlich",
         tab_stay: "Ihr Aufenthalt", tab_30d: "30 Tage", tab_year: "Ganzjährig",
-        activities_title: "Aktivitäten & Wandern",
+        no_events_period: "Keine wiederkehrenden Veranstaltungen in diesem Zeitraum. Im Tab „Ganzjährig“ finden Sie alle Termine.",
+        fav_badge: "★ Tipp",
+        activities_title: "Aktivitäten",
+        no_activities_match: "Keine Aktivitäten passen zu dieser Filterkombination.",
         filter_envie: "Lust auf", filter_lieu: "Ort", filter_budget: "Budget",
+        envie_nature: "Natur", envie_gourmand: "Genuss & Champagner", envie_culture: "Kultur & Geschichte", envie_detente: "Entspannung",
+        lieu_exterieur: "Draußen", lieu_interieur: "Drinnen", lieu_sur_place: "Vor Ort",
+        budget_gratuit: "Kostenlos", budget_moins_20: "< 20 €", budget_plus: "Höher",
         emergencies_title: "Notfälle & Kontakte",
         read_to_rescue: "Für die Rettungskräfte vorlesen",
         btn_copy_addr: "Adresse & GPS kopieren",
+        copied_addr: "Adresse & GPS kopiert!",
+        copied_ssid: "Netzwerkname kopiert!",
+        copied_pass: "WLAN-Passwort kopiert!",
+        copied_generic: "Kopiert!",
+        ics_downloaded: ".ics-Datei heruntergeladen!",
+        dates_saved: "Daten gespeichert!",
         call_host: "Charles anrufen (+33 6 76 71 56 09)",
+        sos_112: "Europaweiter Notruf", sos_15: "Notarzt (SAMU)", sos_18: "Feuerwehr", sos_17: "Polizei",
+        sos_114: "Notruf per SMS", sos_poison: "Giftnotruf Lille", sos_pharmacy: "Notdienst-Apotheke", sos_host: "Charles (Gastgeber)",
         nav_home: "Start", nav_around: "Umgebung", nav_sortir: "Ausflüge", nav_urgences: "Notfall",
+        wifi_title: "Gast-WLAN",
         wifi_network: "Netzwerkname", wifi_password: "Passwort",
         wifi_qr_hint: "Scannen Sie diesen QR-Code mit einem zweiten Gerät.",
+        wifi_locked: "Scannen Sie den <strong>physischen QR-Code</strong> in La Maison d'Augéline, um WLAN-Name und Passwort anzuzeigen.",
         add_ics: "Zum Kalender (.ics)",
         stay_modal_title: "Willkommen!",
         stay_modal_desc: "Bis wann bleiben Sie? Wir passen die lokalen Veranstaltungen an Ihren Aufenthalt an.",
         stay_end_label: "Abreisedatum",
-        stay_skip: "Später", stay_save: "Speichern"
+        stay_skip: "Später", stay_save: "Speichern",
+        stay_banner_prefix: "Aufenthalt bis", stay_banner_suffix: "— Kalender an Ihre Daten angepasst",
+        activity_details_cta: "📍 Details & Route →",
+        activity_duration_label: "Geschätzte Dauer:", activity_budget_label: "Budget:",
+        activity_maps_cta: "Google Maps Route",
+        weather_states: {
+          beau: { msg: "Schöner Tag für draußen", sub: "Leichter Wind • Feuerschale heute Abend empfohlen", tag: "Tipp" },
+          pluie: { msg: "Ideal für Kellerbesuche", sub: "Planen Sie ein Ziel im Trockenen ein", tag: "Regen-Tipp" },
+          froid: { msg: "Erst warm, dann Jacuzzi", sub: "Kühle Temperaturen • Morgens vorsichtig fahren", tag: "Gemütlich" },
+          orage: { msg: "Drinnen bleiben", sub: "Böen oder Gewitter • Kein Draußen, Jacuzzi oder Feuer", tag: "Sicherheit" }
+        },
+        wind_label: "Wind"
       },
       nl: {
+        page_title: "La Maison d'Augéline — Gastgids",
         hero_title: "Welkom bij La Maison d'Augéline",
         hero_subtitle: "Een heerlijk verblijf met privéjacuzzi, vuurschaal en de wijngaarden van de Champagne.",
         today_label: "Vandaag",
+        weather_loading: "Weer laden…",
+        weather_sub_live: "Château-Thierry • Live data",
+        weather_source_footer: "Weergegevens: MET Norway",
+        forecast_source: "Gegevens: MET Norway (CC BY 4.0)",
         shortcuts_title: "Snelle toegang",
         see_house: "Alles over de woning →",
         sc_arrival: "Aankomst", sc_jacuzzi: "Jacuzzi", sc_brasero: "Vuurschaal", sc_checkout: "Vertrek",
@@ -1503,45 +1803,122 @@
         host_msg: "“Voel je helemaal thuis! Geniet van de jacuzzi onder de sterrenhemel en stuur gerust een berichtje voor een champagneproeverij of een lokale côte de bœuf.”",
         house_title: "De woning",
         arrival_title: "Aankomst & toegang",
-        checkin_label: "Inchecken", checkout_label: "Uitchecken",
+        arrival_address: "La Ferme de Chaillouet, 02400 Château-Thierry",
+        checkin_label: "Inchecken", checkin_val: "Vanaf 16:00",
+        checkout_label: "Uitchecken", checkout_val: "Vóór 11:00",
         access_note: "Gratis parkeren op het erf. De sleutelinstructies ontvang je privé op de dag van aankomst.",
         btn_itinerary: "Route", btn_call: "Bellen", btn_copy: "Kopiëren",
+        btn_close: "Sluiten", btn_modify: "Wijzigen", btn_see: "Bekijken",
         equip_title: "Voorzieningen & uitleg",
+        acc_jacuzzi_title: "Privéjacuzzi met uitzicht",
+        jacuzzi_steps: [
+          "Douchen verplicht vóór gebruik (zonder crème of make-up).",
+          "Thermische cover voorzichtig openen en opvouwen.",
+          "Vooringestelde temperatuur: <strong>37–38 °C</strong>. Druk op <em>Jets</em> voor bubbels.",
+          "Cover na gebruik goed sluiten om warmte te behouden."
+        ],
+        jacuzzi_safety: "<strong>Jacuzzi-veiligheid:</strong> Afgeraden of overleg met arts bij zwangerschap/hartklachten. Vermijd na alcohol, drink water en <strong>stap direct uit bij onweer</strong>. Geen glas in het water.",
+        acc_brasero_title: "Vuurschaal",
+        brasero_steps: [
+          "Hout en aanmaakblokjes staan droog klaar (houd veilige afstand).",
+          "Niet aansteken bij krachtige wind (&gt; 20 km/u).",
+          "Nooit benzine of spiritus gebruiken.",
+          "Gloed natuurlijk laten doven voor het slapen."
+        ],
+        acc_chambre_title: "Slaapkamer & Beddengoed",
+        chambre_desc: "Rustige, lichte slaapkamer met comfortabel tweepersoonsbed, beddengoed inbegrepen en vrij uitzicht.",
+        acc_sdb_title: "TV, Badkamer & Linnen",
+        sdb_desc: "Smart-TV (log uit voor vertrek). Badhanddoeken, jacuzzihanddoeken, föhn en beddengoed aanwezig.",
         extras_title: "Optionele extra's",
         on_request: "Op aanvraag",
+        extra_champ_title: "🍾 Champagne & Proeverij",
+        extra_champ_desc: "Gekoelde fles van een lokale wijnboer of proefselectie. Prijs en tijd in overleg met Charles.",
+        extra_champ_sms: "Hallo Charles, we willen graag een champagneproeverij / fles boeken voor ons verblijf.",
+        extra_beef_title: "🥩 Lokale côte de bœuf",
+        extra_beef_desc: "Lokaal rundvlees, ideaal voor vuurschaal of barbecue. Vooraf bestellen aanbevolen.",
+        extra_beef_sms: "Hallo Charles, we willen graag een lokale côte de bœuf bestellen voor ons verblijf.",
         btn_reserve_sms: "Reserveren via SMS / WhatsApp",
         rules_title: "Huisregels & Privacy",
+        rules_list: [
+          "<strong>Bezetting:</strong> maximaal 2 personen, geen feesten.",
+          "<strong>Roken:</strong> binnen niet roken (asbak buiten).",
+          "<strong>Boerderij:</strong> respecteer privéterrein en landbouwmachines.",
+          "<strong>Afvalscheiding:</strong> aparte bakken en glasbak in de buurt."
+        ],
+        privacy_callout: "<strong>Transparantie buitencamera's:</strong> Voor veiligheid bewaken buitencamera's de ingang/omgeving. <strong>De jacuzzi en privéruimtes worden nooit gefilmd.</strong>",
         checklist_title: "Vertrek-checklist",
         checklist_sub: "Je voortgang wordt automatisch bewaard.",
+        checklist_items: [
+          "Vaat gedaan en opgeruimd",
+          "Vuilnis gesloten en gescheiden",
+          "Ramen en deuren gesloten",
+          "Verwarming volgens instructie ingesteld",
+          "Jacuzzi-cover goed gesloten",
+          "Vuurschaal / barbecue volledig gedoofd",
+          "Gebruikt linnen verzameld op de aangewezen plek",
+          "Sleutels ingeleverd & kort bericht aan Charles"
+        ],
         around_title: "In de buurt",
         f_all: "Alles",
         cat_bakery: "Bakkerijen", cat_resto: "Restaurants", cat_champagne: "Champagne & Streek",
-        cat_grocery: "Boodschappen", cat_transport: "Vervoer & Diensten",
+        cat_grocery: "Boodschappen", cat_culture: "Erfgoed", cat_transport: "Vervoer & Diensten", cat_city: "Steden",
         goout_title: "Eropuit & Agenda",
         forecast_title: "3-daagse voorspelling",
         day_today: "Vand.", day_tomorrow: "Morgen", day_j2: "Overm.",
         agenda_title: "Jaarlijkse agenda",
         recurring_badge: "Jaarlijks",
         tab_stay: "Uw verblijf", tab_30d: "30 dagen", tab_year: "Hele jaar",
-        activities_title: "Activiteiten & wandelen",
+        no_events_period: "Geen terugkerende evenementen in deze periode. Bekijk het tabblad 'Hele jaar' voor alle data.",
+        fav_badge: "★ Favoriet",
+        activities_title: "Activiteiten",
+        no_activities_match: "Geen activiteiten gevonden voor deze filtercombinatie.",
         filter_envie: "Zin in", filter_lieu: "Locatie", filter_budget: "Budget",
+        envie_nature: "Natuur", envie_gourmand: "Culinaire & Champagne", envie_culture: "Cultuur & Historie", envie_detente: "Ontspanning",
+        lieu_exterieur: "Buiten", lieu_interieur: "Binnen", lieu_sur_place: "Op locatie",
+        budget_gratuit: "Gratis", budget_moins_20: "< €20", budget_plus: "Hoger",
         emergencies_title: "Noodnummers & Contact",
         read_to_rescue: "Voorlezen aan hulpdiensten",
         btn_copy_addr: "Kopieer adres & GPS",
+        copied_addr: "Adres & GPS gekopieerd!",
+        copied_ssid: "Netwerknaam gekopieerd!",
+        copied_pass: "Wi-Fi-wachtwoord gekopieerd!",
+        copied_generic: "Gekopieerd!",
+        ics_downloaded: ".ics-bestand gedownload!",
+        dates_saved: "Data opgeslagen!",
         call_host: "Bel Charles (+33 6 76 71 56 09)",
+        sos_112: "Europees alarmnummer", sos_15: "Medisch (SAMU)", sos_18: "Brandweer", sos_17: "Politie",
+        sos_114: "Alarm per SMS", sos_poison: "Vergiftigingen Lille", sos_pharmacy: "Dienstapotheek", sos_host: "Charles (Host)",
         nav_home: "Home", nav_around: "Buurt", nav_sortir: "Eropuit", nav_urgences: "Nood",
+        wifi_title: "Gast-Wi-Fi",
         wifi_network: "Netwerknaam", wifi_password: "Wachtwoord",
         wifi_qr_hint: "Scan deze QR-code met een tweede telefoon om direct te verbinden.",
+        wifi_locked: "Scan de <strong>fysieke QR-code</strong> in La Maison d'Augéline om de Wi-Fi-gegevens te tonen.",
         add_ics: "Zet in agenda (.ics)",
         stay_modal_title: "Welkom!",
         stay_modal_desc: "Tot wanneer verblijft u bij ons? We passen de lokale agenda aan op uw data.",
         stay_end_label: "Vertrekdatum",
-        stay_skip: "Later", stay_save: "Opslaan"
+        stay_skip: "Later", stay_save: "Opslaan",
+        stay_banner_prefix: "Verblijf tot", stay_banner_suffix: "— agenda aangepast aan uw data",
+        activity_details_cta: "📍 Details & route →",
+        activity_duration_label: "Geschatte duur:", activity_budget_label: "Budget:",
+        activity_maps_cta: "Google Maps-route",
+        weather_states: {
+          beau: { msg: "Mooie dag om eropuit te gaan", sub: "Zwakke wind • Vuurschaal aanbevolen vanavond", tag: "Favoriet" },
+          pluie: { msg: "Ideale dag voor kelders", sub: "Kies een binnenplan als alternatief", tag: "Regentip" },
+          froid: { msg: "Lekker warm, dan jacuzzi", sub: "Frisse temperaturen • Rustig rijden in de ochtend", tag: "Knus" },
+          orage: { msg: "Blijf binnen", sub: "Windstoten of onweer • Geen buiten, jacuzzi of vuur", tag: "Veiligheid" }
+        },
+        wind_label: "Wind"
       },
       es: {
+        page_title: "La Maison d'Augéline — Guía de bienvenida",
         hero_title: "Bienvenidos a La Maison d'Augéline",
         hero_subtitle: "Una escapada tranquila con jacuzzi privado, brasero y viñedos de Champaña.",
         today_label: "Hoy",
+        weather_loading: "Cargando el tiempo…",
+        weather_sub_live: "Château-Thierry • Datos en directo",
+        weather_source_footer: "Datos meteorológicos: MET Norway",
+        forecast_source: "Datos: MET Norway (CC BY 4.0)",
         shortcuts_title: "Acceso rápido",
         see_house: "Todo el alojamiento →",
         sc_arrival: "Llegada", sc_jacuzzi: "Jacuzzi", sc_brasero: "Brasero", sc_checkout: "Salida",
@@ -1551,40 +1928,112 @@
         host_msg: "“¡Sentíos como en casa! Disfrutad del jacuzzi bajo las estrellas y escribidme si deseáis una cata de champán o un chuletón local.”",
         house_title: "La casa",
         arrival_title: "Llegada y acceso",
-        checkin_label: "Entrada", checkout_label: "Salida",
+        arrival_address: "La Ferme de Chaillouet, 02400 Château-Thierry",
+        checkin_label: "Entrada", checkin_val: "Desde las 16:00",
+        checkout_label: "Salida", checkout_val: "Antes de las 11:00",
         access_note: "Aparcamiento gratuito en la finca. Las instrucciones de las llaves se envían en privado el día de llegada.",
         btn_itinerary: "Cómo llegar", btn_call: "Llamar", btn_copy: "Copiar",
+        btn_close: "Cerrar", btn_modify: "Modificar", btn_see: "Ver",
         equip_title: "Equipamiento y guías",
+        acc_jacuzzi_title: "Jacuzzi privado con vistas",
+        jacuzzi_steps: [
+          "Ducha obligatoria antes de entrar (sin crema ni maquillaje).",
+          "Abrir la cubierta térmica con cuidado y plegarla.",
+          "Temperatura preajustada: <strong>37–38 °C</strong>. Pulsa <em>Jets</em> para burbujas.",
+          "Cerrar bien la cubierta tras usar para conservar el calor."
+        ],
+        jacuzzi_safety: "<strong>Seguridad jacuzzi:</strong> No recomendado o consultar médico en embarazo o problemas cardíacos. Evitar tras alcohol, hidratarse y <strong>salir de inmediato si hay tormenta</strong>. Sin vidrio en el agua.",
+        acc_brasero_title: "Brasero",
+        brasero_steps: [
+          "Leña y encendedores disponibles a cubierto (respetar distancia de seguridad).",
+          "Evitar encender con viento fuerte (&gt; 20 km/h).",
+          "Nunca usar gasolina ni alcohol de quemar.",
+          "Dejar que las brasas se apaguen solas antes de acostarse."
+        ],
+        acc_chambre_title: "Dormitorio y ropa de cama",
+        chambre_desc: "Dormitorio tranquilo y luminoso con cama doble cómoda, ropa de cama incluida y vistas al campo.",
+        acc_sdb_title: "TV, Baño y Lencería",
+        sdb_desc: "Smart TV (cierra sesión en tus cuentas antes de salir). Toallas, toallas para jacuzzi, secador y ropa de cama incluidos.",
         extras_title: "Servicios opcionales",
         on_request: "Bajo petición",
+        extra_champ_title: "🍾 Champán y Cata",
+        extra_champ_desc: "Botella fría de productor local o selección de cata. Precio y plazo confirmados por Charles.",
+        extra_champ_sms: "Hola Charles, nos gustaría reservar una cata / botella de champán para nuestra estancia.",
+        extra_beef_title: "🥩 Chuletón local",
+        extra_beef_desc: "Carne de ganadería local ideal para brasero o barbacoa. Se recomienda encargar con antelación.",
+        extra_beef_sms: "Hola Charles, nos gustaría encargar un chuletón local para nuestra estancia.",
         btn_reserve_sms: "Reservar por SMS / WhatsApp",
         rules_title: "Normas y Privacidad",
+        rules_list: [
+          "<strong>Ocupación:</strong> máximo 2 personas, prohibidas las fiestas.",
+          "<strong>Tabaco:</strong> prohibido fumar dentro (cenicero fuera).",
+          "<strong>Finca:</strong> respeta zonas privadas y maquinaria agrícola.",
+          "<strong>Reciclaje:</strong> contenedores separados y vidrio cerca."
+        ],
+        privacy_callout: "<strong>Transparencia cámaras exteriores:</strong> Por seguridad, cámaras exteriores cubren entrada/alrededores. <strong>El jacuzzi y zonas íntimas nunca se graban.</strong>",
         checklist_title: "Lista de salida",
         checklist_sub: "Tu progreso se guarda automáticamente en este teléfono.",
+        checklist_items: [
+          "Vajilla lavada y guardada",
+          "Basura cerrada y separada",
+          "Ventanas y puertas cerradas",
+          "Calefacción según indicación",
+          "Cubierta del jacuzzi cerrada",
+          "Brasero / barbacoa apagados por completo",
+          "Ropa usada reunida en su lugar",
+          "Llaves devueltas y mensaje a Charles"
+        ],
         around_title: "Alrededores",
         f_all: "Todo",
         cat_bakery: "Panaderías", cat_resto: "Restaurantes", cat_champagne: "Champán y Productores",
-        cat_grocery: "Compras", cat_transport: "Transporte y Servicios",
+        cat_grocery: "Compras", cat_culture: "Patrimonio", cat_transport: "Transporte y Servicios", cat_city: "Ciudades",
         goout_title: "Salir y Agenda",
         forecast_title: "Previsión 3 días",
         day_today: "Hoy", day_tomorrow: "Mañana", day_j2: "Pasado",
         agenda_title: "Agenda anual local",
         recurring_badge: "Anual",
         tab_stay: "Tu estancia", tab_30d: "30 días", tab_year: "Todo el año",
-        activities_title: "Actividades y rutas",
+        no_events_period: "No hay eventos anuales recurrentes en este periodo. Consulta la pestaña «Todo el año».",
+        fav_badge: "★ Favorito",
+        activities_title: "Actividades",
+        no_activities_match: "Ninguna actividad coincide con esta combinación de filtros.",
         filter_envie: "Plan", filter_lieu: "Lugar", filter_budget: "Presupuesto",
+        envie_nature: "Naturaleza", envie_gourmand: "Gastronomía y Champán", envie_culture: "Cultura e Historia", envie_detente: "Relax",
+        lieu_exterieur: "Exterior", lieu_interieur: "Interior", lieu_sur_place: "En el alojamiento",
+        budget_gratuit: "Gratis", budget_moins_20: "< 20 €", budget_plus: "Superior",
         emergencies_title: "Emergencias y Contactos",
         read_to_rescue: "Leer a emergencias",
         btn_copy_addr: "Copiar dirección y GPS",
+        copied_addr: "¡Dirección y GPS copiados!",
+        copied_ssid: "¡Nombre de red copiado!",
+        copied_pass: "¡Contraseña Wi-Fi copiada!",
+        copied_generic: "¡Copiado!",
+        ics_downloaded: "¡Archivo .ics descargado!",
+        dates_saved: "¡Fechas guardadas!",
         call_host: "Llamar a Charles (+33 6 76 71 56 09)",
+        sos_112: "Emergencia europea", sos_15: "Médico (SAMU)", sos_18: "Bomberos", sos_17: "Policía",
+        sos_114: "Emergencia por SMS", sos_poison: "Toxicología Lille", sos_pharmacy: "Farmacia de guardia", sos_host: "Charles (Anfitrión)",
         nav_home: "Inicio", nav_around: "Cerca", nav_sortir: "Salir", nav_urgences: "SOS",
+        wifi_title: "Wi-Fi invitado",
         wifi_network: "Nombre de la red", wifi_password: "Contraseña",
         wifi_qr_hint: "Escanea este código QR con otro móvil para conectarte al instante.",
+        wifi_locked: "Escanea el <strong>código QR físico</strong> en La Maison d'Augéline para ver el Wi-Fi y la contraseña.",
         add_ics: "Añadir al calendario (.ics)",
         stay_modal_title: "¡Bienvenidos!",
         stay_modal_desc: "¿Hasta cuándo os quedáis? Adaptaremos la agenda local a vuestras fechas.",
         stay_end_label: "Fecha de salida",
-        stay_skip: "Más tarde", stay_save: "Guardar"
+        stay_skip: "Más tarde", stay_save: "Guardar",
+        stay_banner_prefix: "Estancia hasta el", stay_banner_suffix: "— agenda adaptada a tus fechas",
+        activity_details_cta: "📍 Detalles y ruta →",
+        activity_duration_label: "Duración estimada:", activity_budget_label: "Presupuesto:",
+        activity_maps_cta: "Ruta en Google Maps",
+        weather_states: {
+          beau: { msg: "Buen día para salir", sub: "Viento suave • Brasero recomendado esta noche", tag: "Favorito" },
+          pluie: { msg: "Día ideal para bodegas", sub: "Ten listo un plan bajo techo", tag: "Lluvia" },
+          froid: { msg: "En calor y luego jacuzzi", sub: "Temperaturas frescas • Precaución al conducir", tag: "Acogedor" },
+          orage: { msg: "Quédate a cubierto", sub: "Rachas o tormenta • Sin exterior, jacuzzi ni brasero", tag: "Seguridad" }
+        },
+        wind_label: "Viento"
       }
     };
 
@@ -1595,9 +2044,9 @@
       beau: {
         msg: "Belle journée pour prendre l'air",
         sub: "Vent faible • Brasero recommandé ce soir",
-        main: { title: "Les Vignes Castelles (8,2 km)", meta: "Extérieur • 2h20 • Gratuit", tag: "Coup de cœur" },
+        main: { title: "Route touristique du Champagne", meta: "Extérieur • Demi-journée • Gratuit", tag: "Coup de cœur" },
         alts: [
-          { title: "Balade au départ de la ferme", meta: "Extérieur • 1h" },
+          { title: "Château médiéval de Château-Thierry", meta: "Extérieur • 2h" },
           { title: "Soirée brasero sous les étoiles", meta: "Sur place • Soirée" }
         ]
       },
@@ -1621,7 +2070,7 @@
       },
       orage: {
         msg: "Restez à l'abri",
-        sub: "Rafales ou orage • Pas de randonnée, ni jacuzzi, ni brasero",
+        sub: "Rafales ou orage • Pas d'extérieur, ni jacuzzi, ni brasero",
         main: { title: "Caves médiévales Pannier", meta: "Intérieur • À l'abri", tag: "Sécurité" },
         alts: [
           { title: "Musée Jean de La Fontaine", meta: "Intérieur • 1h" },
@@ -1639,26 +2088,30 @@
       return '⛅';
     }
 
+    let lastWeatherSample = null;
+    let lastForecastDays = [];
     function applyWeatherUI(temp, windKmh, precip, sym) {
+      lastWeatherSample = { temp, windKmh, precip, sym };
       let state = 'beau';
       if ((sym && sym.includes('thunder')) || windKmh >= 40) state = 'orage';
       else if (precip >= 1.5 || (sym && sym.includes('rain'))) state = 'pluie';
       else if (temp <= 6) state = 'froid';
 
       const reco = WEATHER_RECO[state];
+      const wState = I18N[currentLang].weather_states[state] || reco;
       document.getElementById('weather-temp').textContent = `${Math.round(temp)}°`;
-      document.getElementById('weather-desc').textContent = `${symbolToEmoji(sym)} Vent ${Math.round(windKmh)} km/h`;
-      document.getElementById('weather-message').textContent = reco.msg;
-      document.getElementById('weather-sub').textContent = reco.sub;
+      document.getElementById('weather-desc').textContent = `${symbolToEmoji(sym)} ${I18N[currentLang].wind_label} ${Math.round(windKmh)} km/h`;
+      document.getElementById('weather-message').textContent = wState.msg;
+      document.getElementById('weather-sub').textContent = wState.sub;
 
       document.getElementById('weather-suggestions').innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
           <div>
-            <span class="badge badge-champagne">★ ${reco.main.tag}</span>
+            <span class="badge badge-champagne">★ ${wState.tag}</span>
             <div style="font-weight:600;margin-top:4px;">${reco.main.title}</div>
             <div class="small muted">${reco.main.meta}</div>
           </div>
-          <a href="#sortir" class="btn btn-secondary btn-sm">Voir</a>
+          <a href="#sortir" class="btn btn-secondary btn-sm">${I18N[currentLang].btn_see}</a>
         </div>
         <div class="alt-list">
           ${reco.alts.map(a => `
@@ -1671,6 +2124,16 @@
       `;
     }
 
+    function renderForecastGrid(list) {
+      const labels = [I18N[currentLang].day_today, I18N[currentLang].day_tomorrow, I18N[currentLang].day_j2];
+      document.getElementById('forecast-grid').innerHTML = list.map((item, i) => `
+        <div class="forecast-day">
+          <div class="small muted">${labels[i] || item.k}</div>
+          <div style="font-size:1.3rem;margin:4px 0;">${symbolToEmoji(item.sym)}</div>
+          <div style="font-weight:600;">${Math.round(item.max)}° / ${Math.round(item.min)}°</div>
+        </div>
+      `).join('');
+    }
     async function fetchLiveWeather() {
       try {
         const res = await fetch('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=49.0258&lon=3.3842');
@@ -1698,15 +2161,8 @@
             if (!days[d].sym && s) days[d].sym = s;
           }
         });
-        const keys = Object.keys(days).slice(0, 3);
-        const labels = [I18N[currentLang].day_today, I18N[currentLang].day_tomorrow, I18N[currentLang].day_j2];
-        document.getElementById('forecast-grid').innerHTML = keys.map((k, i) => `
-          <div class="forecast-day">
-            <div class="small muted">${labels[i] || k}</div>
-            <div style="font-size:1.3rem;margin:4px 0;">${symbolToEmoji(days[k].sym)}</div>
-            <div style="font-weight:600;">${Math.round(days[k].max)}° / ${Math.round(days[k].min)}°</div>
-          </div>
-        `).join('');
+        lastForecastDays = Object.keys(days).slice(0, 3).map(k => ({ k, ...days[k] }));
+        renderForecastGrid(lastForecastDays);
       } catch (err) {
         document.getElementById('weather-message').textContent = "Coups de cœur du jour";
         document.getElementById('weather-sub').textContent = "Météo momentanément indisponible";
@@ -1731,33 +2187,75 @@
     ];
 
     const PLACES = [
-      { cat: "boulangerie", name: "Boulangerie du Château", info: "Château-Thierry • 12 min • Pain & viennoiseries", hours: "Mar–Dim 6h30–19h30", tel: "+33323830000", q: "Boulangerie Chateau-Thierry" },
-      { cat: "boulangerie", name: "Le Fournil de Chézy", info: "Chézy-sur-Marne • 7 min • Artisanal", hours: "Mar–Dim 7h–19h", tel: "+33323820000", q: "Chezy-sur-Marne boulangerie" },
-      { cat: "courses", name: "E.Leclerc Château-Thierry", info: "Château-Thierry • 11 min • Supermarché & essence", hours: "Lun–Sam 8h30–20h", tel: "+33323848400", q: "E.Leclerc Chateau-Thierry" },
-      { cat: "restaurant", name: "La Villa", info: "Château-Thierry • 12 min • €€", hours: "Vérifier horaires d'ouverture", tel: "+33323831234", q: "La Villa Chateau-Thierry" },
-      { cat: "restaurant", name: "Le Comptoir du Château", info: "Château-Thierry • 13 min • Cuisine locale €€", hours: "Vérifier horaires d'ouverture", tel: "+33323835678", q: "Le Comptoir du Chateau Chateau-Thierry" },
-      { cat: "champagne", name: "La Ferme de Chaillouet", info: "Sur place / voisinage • Viande & colis sur RDV", hours: "Sur rendez-vous", tel: "+33676715609", q: "Ferme de Chaillouet" },
-      { cat: "champagne", name: "Les Jardins de la Grenouille", info: "Chézy-sur-Marne • 8 min • Produits frais", hours: "Selon saison", tel: "+33323820001", q: "Les Jardins de la Grenouille Chezy-sur-Marne" },
-      { cat: "champagne", name: "Champagne Léguillette Romelot", info: "Charly-sur-Marne • 15 min • Visite dès 20 €", hours: "Sur réservation", tel: "+33323820002", q: "Champagne Leguillette Romelot Charly-sur-Marne" },
-      { cat: "champagne", name: "Champagne Lévèque-Dehan", info: "Barzy-sur-Marne • 18 min • Vigneron indépendant", hours: "Sur réservation", tel: "+33323700000", q: "Champagne Leveque-Dehan Barzy-sur-Marne" },
-      { cat: "champagne", name: "Caves Champagne Pannier", info: "Château-Thierry • 12 min • Caves médiévales", hours: "Mar–Dim", tel: "+33323695130", q: "Champagne Pannier Chateau-Thierry" },
-      { cat: "transport", name: "Gare de Château-Thierry", info: "13 min • Ligne P (Paris Est ~1h)", hours: "Trains quotidiens", tel: "3635", q: "Gare de Chateau-Thierry" },
-      { cat: "transport", name: "Gare de Chézy-sur-Marne", info: "6 min • Ligne P", hours: "Arrêt local", tel: "3635", q: "Gare de Chezy-sur-Marne" },
-      { cat: "transport", name: "Pharmacie & Taxi local", info: "Château-Thierry • 12 min", hours: "Urgences : 3237", tel: "+33323830001", q: "Pharmacie Chateau-Thierry" }
+      // Boulangeries — Château-Thierry (02400)
+      { cat: "boulangerie", name: "La Fournée des Fables", info: "22 Rue Carnot, 02400 Château-Thierry • Sablés & pâtisserie", hours: "Mar–Sam 6h30–19h, Dim 7h–13h", tel: "+33323830000", q: "La Fournee des Fables 22 Rue Carnot Chateau-Thierry" },
+      { cat: "boulangerie", name: "Boulangerie Saint Martin", info: "69 Rue Saint-Martin, 02400 Château-Thierry • Pain & pâtisserie", hours: "Vérifier horaires d'ouverture", tel: "+33323830001", q: "Boulangerie Saint Martin 69 Rue Saint-Martin Chateau-Thierry" },
+      { cat: "boulangerie", name: "La Fontaine Des Pains", info: "72 Rue Carnot, 02400 Château-Thierry • Boulangerie artisanale", hours: "Vérifier horaires d'ouverture", tel: "+33323830002", q: "La Fontaine Des Pains 72 Rue Carnot Chateau-Thierry" },
+      { cat: "boulangerie", name: "Ô P'tit Fournil", info: "18 Bis Rue Vincelles, 02400 Château-Thierry • Levain & feu de bois", hours: "Sur horaires de fournée", tel: "+33323830003", q: "O P'tit Fournil 18 Bis Rue Vincelles Chateau-Thierry" },
+      { cat: "boulangerie", name: "Boulangerie Ange", info: "70 Avenue d'Essômes, 02400 Château-Thierry • Boulangerie & café", hours: "Vérifier horaires d'ouverture", tel: "+33323830004", q: "Boulangerie Ange 70 Avenue d'Essomes Chateau-Thierry" },
+      { cat: "boulangerie", name: "Aux Délices de Carnot", info: "47 Rue Carnot, 02400 Château-Thierry • Pain & douceurs", hours: "Vérifier horaires d'ouverture", tel: "+33323830005", q: "Aux Delices de Carnot 47 Rue Carnot Chateau-Thierry" },
+
+      // Courses & Commerces — Château-Thierry (02400)
+      { cat: "courses", name: "E.Leclerc Château-Thierry", info: "Rue Plaine / ZI Centre, 02400 Château-Thierry • Hypermarché", hours: "Lun–Sam (selon rayon)", tel: "+33323848400", q: "E.Leclerc Rue Plaine Chateau-Thierry" },
+      { cat: "courses", name: "Carrefour Château-Thierry", info: "37 Avenue d'Essômes, 02400 Château-Thierry • Hypermarché", hours: "Lun–Sam 8h30–20h", tel: "+33323854179", q: "Carrefour 37 Avenue d'Essomes Chateau-Thierry" },
+      { cat: "courses", name: "Carrefour City Château-Thierry", info: "4 Place Jean de La Fontaine, 02400 Château-Thierry • Proximité", hours: "07h00–22h00", tel: "+33323854179", q: "Carrefour City 4 Place Jean de La Fontaine Chateau-Thierry" },
+      { cat: "courses", name: "Grand Frais Château-Thierry", info: "9 Rue Champunant, 02400 Château-Thierry • Primeurs & frais", hours: "Vérifier horaires d'ouverture", tel: "+33323830010", q: "Grand Frais 9 Rue Champunant Chateau-Thierry" },
+      { cat: "courses", name: "Franprix / Diagonal", info: "57 Rue Carnot, 02400 Château-Thierry • Alimentation centre-ville", hours: "Vérifier horaires d'ouverture", tel: "+33323830011", q: "Franprix 57 Rue Carnot Chateau-Thierry" },
+      { cat: "courses", name: "Lidl Château-Thierry", info: "37 Rue de la Prairie, 02400 Château-Thierry • Supermarché", hours: "Vérifier horaires d'ouverture", tel: "+33323830012", q: "Lidl 37 Rue de la Prairie Chateau-Thierry" },
+      { cat: "courses", name: "Netto Château-Thierry", info: "Route de Soissons, 02400 Château-Thierry • Supermarché", hours: "Vérifier horaires d'ouverture", tel: "+33323830013", q: "Netto Route de Soissons Chateau-Thierry" },
+      { cat: "courses", name: "Halles du Boulingrin", info: "Reims • Marché couvert Art Déco", hours: "Mer, Ven, Sam matin", tel: "+33326777879", q: "Halles du Boulingrin Reims" },
+      { cat: "courses", name: "Marché Saint-Martin", info: "Épernay • Primeurs & spécialités", hours: "Matins de marché", tel: "+33326533700", q: "Marche Saint-Martin Epernay" },
+
+      // Restaurants — Château-Thierry (02400) & alentours proches
+      { cat: "restaurant", name: "Le Bill'ig Café", info: "9 Place de l'Hôtel de Ville, 02400 Château-Thierry • Brasserie & crêperie", hours: "Lun–Mer & Ven–Sam, Dim midi (fermé Jeu)", tel: "+33360410031", q: "Le Bill'ig Cafe 9 Place de l'Hotel de Ville Chateau-Thierry" },
+      { cat: "restaurant", name: "Symphonie des Saisons (Best Western)", info: "60 Rue Léon Lhermitte, 02400 Château-Thierry • Cuisine française", hours: "Service midi & soir", tel: "+33323830020", q: "Symphonie des Saisons 60 Rue Leon Lhermitte Chateau-Thierry" },
+      { cat: "restaurant", name: "Le Saint-Jean", info: "02400 Château-Thierry • Restaurant traditionnel", hours: "Vérifier horaires d'ouverture", tel: "+33323830021", q: "Restaurant Le Saint-Jean Chateau-Thierry" },
+      { cat: "restaurant", name: "Au Bureau — Château-Thierry", info: "02400 Château-Thierry • Pub & brasserie", hours: "Ouverture quotidienne", tel: "+33323830022", q: "Au Bureau Chateau-Thierry" },
+      { cat: "restaurant", name: "Le Maranello", info: "02400 Château-Thierry • Cuisine italienne", hours: "Vérifier horaires d'ouverture", tel: "+33323830023", q: "Le Maranello Chateau-Thierry" },
+      { cat: "restaurant", name: "Il Calcio", info: "02400 Château-Thierry • Pizzeria & italien", hours: "Vérifier horaires d'ouverture", tel: "+33323830024", q: "Il Calcio Chateau-Thierry" },
+      { cat: "restaurant", name: "L'Ouvrée", info: "02400 Château-Thierry • Table locale", hours: "Vérifier horaires d'ouverture", tel: "+33323830025", q: "L'Ouvree Chateau-Thierry" },
+      { cat: "restaurant", name: "La Crêpe rit !", info: "02400 Château-Thierry • Crêperie", hours: "Vérifier horaires d'ouverture", tel: "+33323830026", q: "La Crepe rit Chateau-Thierry" },
+      { cat: "restaurant", name: "Le Palais de Marrakech", info: "02400 Château-Thierry • Cuisine orientale", hours: "Vérifier horaires d'ouverture", tel: "+33323830027", q: "Le Palais de Marrakech Chateau-Thierry" },
+      { cat: "restaurant", name: "Brasserie du Boulingrin", info: "Reims • Brasserie historique & gastronomie", hours: "Réservation conseillée", tel: "+33326409622", q: "Brasserie du Boulingrin Reims" },
+      { cat: "restaurant", name: "La Table Kobus", info: "Épernay • Bistronomie champenoise", hours: "Réservation conseillée", tel: "+33326515353", q: "La Table Kobus Epernay" },
+
+      // Champagne & Producteurs
+      { cat: "champagne", name: "Caves Champagne Pannier", info: "Château-Thierry • Caves médiévales", hours: "Mar–Dim", tel: "+33323695130", q: "Champagne Pannier Chateau-Thierry" },
+      { cat: "champagne", name: "Champagne Léguillette Romelot", info: "Charly-sur-Marne • Vigneron", hours: "Sur réservation", tel: "+33323820002", q: "Champagne Leguillette Romelot Charly-sur-Marne" },
+      { cat: "champagne", name: "Avenue de Champagne", info: "Épernay • Maisons & dégustations", hours: "Sur réservation", tel: "+33326512000", q: "Avenue de Champagne Epernay" },
+      { cat: "champagne", name: "Caves de Champagne — Reims", info: "Reims • Crayères & visites guidées", hours: "Sur réservation", tel: "+33326775151", q: "Caves Champagne Reims" },
+
+      // Patrimoine & Culture
+      { cat: "culture", name: "Château médiéval de Château-Thierry", info: "Remparts & vue sur la vallée", hours: "Selon saison", tel: "+33323835114", q: "Chateau medieval Chateau-Thierry" },
+      { cat: "culture", name: "Cathédrale Notre-Dame de Reims", info: "Chef-d'œuvre gothique • Accès libre", hours: "Ouverture quotidienne", tel: "+33326475534", q: "Cathedrale Notre-Dame de Reims" },
+      { cat: "culture", name: "Palais du Tau", info: "Reims • Histoire des sacres", hours: "Selon saison", tel: "+33326478179", q: "Palais du Tau Reims" },
+      { cat: "culture", name: "Basilique Saint-Remi", info: "Reims • Patrimoine UNESCO", hours: "Ouverture quotidienne", tel: "+33326853120", q: "Basilique Saint-Remi Reims" },
+
+      // Transports & Services
+      { cat: "transport", name: "Gare de Château-Thierry", info: "Ligne P (Paris Est ~1h)", hours: "Trains quotidiens", tel: "3635", q: "Gare de Chateau-Thierry" },
+      { cat: "transport", name: "Gare de Reims", info: "51100 Reims • TER & TGV", hours: "Trains quotidiens", tel: "3635", q: "Gare de Reims" },
+      { cat: "transport", name: "Gare d'Épernay", info: "51200 Épernay • TER & TGV", hours: "Trains quotidiens", tel: "3635", q: "Gare d'Epernay" },
+      { cat: "transport", name: "Pharmacie de garde", info: "Château-Thierry • Urgences : 3237", hours: "Voir pharmacie de garde", tel: "3237", q: "Pharmacie Chateau-Thierry" },
+
+      // Villes
+      { cat: "ville", name: "Château-Thierry", info: "02400 • Vallée de la Marne & patrimoine La Fontaine", hours: "Accès libre", tel: "+33323835114", q: "Chateau-Thierry 02400" },
+      { cat: "ville", name: "Reims — Cathédrale & Centre", info: "51100 Reims • Cité des sacres, Art Déco & caves", hours: "Accès libre", tel: "3635", q: "Reims 51100" },
+      { cat: "ville", name: "Épernay — Avenue de Champagne", info: "51200 Épernay • Capitale du Champagne", hours: "Accès libre", tel: "+33326533300", q: "Epernay 51200" }
     ];
 
     const ACTIVITIES = [
-      { title: "Balade au départ de la ferme", envies: ["nature"], lieu: "exterieur", budget: "gratuit", dur: "1h", desc: "Promenade champêtre accessible à pied directement depuis La Maison d'Augéline." },
-      { title: "Les Vignes Castelles (8,2 km)", envies: ["nature"], lieu: "exterieur", budget: "gratuit", dur: "2h20", desc: "Boucle balisée au cœur des coteaux viticoles avec panoramas sur la vallée." },
-      { title: "Route touristique du Champagne", envies: ["gourmand", "nature"], lieu: "exterieur", budget: "gratuit", dur: "Demi-journée", desc: "Itinéraire panoramique entre villages champenois et points de vue." },
-      { title: "Monument américain de la Côte 204", envies: ["culture"], lieu: "exterieur", budget: "gratuit", dur: "45 min", desc: "Site mémoriel emblématique surplombant la ville et la vallée de la Marne." },
-      { title: "Bords de Marne à vélo", envies: ["nature"], lieu: "exterieur", budget: "gratuit", dur: "2h", desc: "Voie douce paisible le long de l'eau, idéale le matin par forte chaleur." },
-      { title: "Caves Champagne Pannier", envies: ["gourmand", "culture"], lieu: "interieur", budget: "moins_20", dur: "1h30", desc: "Visite de caves médiévales creusées dans la roche, suivie d'une dégustation." },
-      { title: "Musée Jean de La Fontaine", envies: ["culture"], lieu: "interieur", budget: "gratuit", dur: "1h", desc: "Maison natale du fabuliste (gratuit le 1er dimanche du mois)." },
-      { title: "Trésor de l'Hôtel-Dieu", envies: ["culture"], lieu: "interieur", budget: "moins_20", dur: "1h", desc: "Musée d'art et d'histoire dans un ancien établissement hospitalier du XVIIe." },
-      { title: "Château médiéval & spectacle d'aigles", envies: ["culture", "nature"], lieu: "exterieur", budget: "moins_20", dur: "2h", desc: "Remparts, fauconnerie et vue imprenable sur Château-Thierry (en saison)." },
-      { title: "Soirée brasero sous les étoiles", envies: ["detente", "gourmand"], lieu: "sur_place", budget: "gratuit", dur: "Soirée", desc: "Convivialité au coin du feu par soir sec et peu venteux." },
-      { title: "Soirée jacuzzi & dégustation", envies: ["detente", "gourmand"], lieu: "sur_place", budget: "plus", dur: "Soirée", desc: "Bain chaud privatif avec vue et flûtes de Champagne au frais." }
+      { title: "Route touristique du Champagne", envies: ["gourmand", "nature"], lieu: "exterieur", budget: "gratuit", dur: "Demi-journée", isHike: false, desc: "Itinéraire panoramique entre villages viticoles et points de vue.", mapQuery: "Route touristique du Champagne" },
+      { title: "Monument américain de la Côte 204", envies: ["culture"], lieu: "exterieur", budget: "gratuit", dur: "45 min", isHike: false, desc: "Site mémoriel surplombant Château-Thierry et la vallée.", mapQuery: "Monument americain Cote 204 Chateau-Thierry" },
+      { title: "Caves Champagne Pannier", envies: ["gourmand", "culture"], lieu: "interieur", budget: "moins_20", dur: "1h30", isHike: false, desc: "Visite de caves médiévales et dégustation sur réservation.", mapQuery: "Champagne Pannier Chateau-Thierry" },
+      { title: "Musée Jean de La Fontaine", envies: ["culture"], lieu: "interieur", budget: "gratuit", dur: "1h", isHike: false, desc: "Maison natale du fabuliste au cœur de la ville.", mapQuery: "Musee Jean de La Fontaine Chateau-Thierry" },
+      { title: "Château médiéval de Château-Thierry", envies: ["culture", "nature"], lieu: "exterieur", budget: "moins_20", dur: "2h", isHike: false, desc: "Remparts, vue dégagée et animations en saison.", mapQuery: "Chateau medieval Chateau-Thierry" },
+      { title: "Reims — Cathédrale Notre-Dame", envies: ["culture"], lieu: "exterieur", budget: "gratuit", dur: "1h30", isHike: false, desc: "Chef-d'œuvre gothique, portails sculptés et vitraux.", mapQuery: "Cathedrale Notre-Dame de Reims" },
+      { title: "Reims — Crayères & dégustation", envies: ["gourmand", "culture"], lieu: "interieur", budget: "plus", dur: "2h", isHike: false, desc: "Visite souterraine des grandes maisons champenoises.", mapQuery: "Caves Champagne Reims" },
+      { title: "Reims — Art Déco & Halles du Boulingrin", envies: ["culture", "gourmand"], lieu: "exterieur", budget: "gratuit", dur: "2h", isHike: false, desc: "Architecture emblématique et marché couvert de Reims.", mapQuery: "Halles du Boulingrin Reims" },
+      { title: "Épernay — Avenue de Champagne", envies: ["gourmand", "culture"], lieu: "exterieur", budget: "gratuit", dur: "1h30", isHike: false, desc: "Flânerie devant les hôtels particuliers et maisons de Champagne.", mapQuery: "Avenue de Champagne Epernay" },
+      { title: "Épernay — Visite de cave & flûte", envies: ["gourmand"], lieu: "interieur", budget: "plus", dur: "1h30", isHike: false, desc: "Découverte de l'élaboration du Champagne et dégustation.", mapQuery: "Epernay Champagne caves" },
+      { title: "Soirée brasero sous les étoiles", envies: ["detente", "gourmand"], lieu: "sur_place", budget: "gratuit", dur: "Soirée", isHike: false, desc: "Feu extérieur convivial sur place par temps calme.", mapQuery: "49.0258,3.3842" },
+      { title: "Soirée jacuzzi & dégustation", envies: ["detente", "gourmand"], lieu: "sur_place", budget: "plus", dur: "Soirée", isHike: false, desc: "Bain chaud privatif avec vue sur place.", mapQuery: "49.0258,3.3842" }
     ];
 
     const ANNUAL_EVENTS = [
@@ -1807,7 +2305,7 @@
       const banner = document.getElementById('stay-banner');
       if (val) {
         const fmt = new Date(val + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
-        document.getElementById('stay-banner-text').innerHTML = `Séjour jusqu'au <strong>${fmt}</strong> — agenda adapté à vos dates`;
+        document.getElementById('stay-banner-text').innerHTML = `${I18N[currentLang].stay_banner_prefix} <strong>${fmt}</strong> ${I18N[currentLang].stay_banner_suffix}`;
         banner.style.display = 'flex';
       } else {
         banner.style.display = 'none';
@@ -1864,6 +2362,34 @@
       });
     });
 
+    function renderHouseTranslations() {
+      const d = I18N[currentLang];
+      document.title = d.page_title;
+      const jacBody = document.querySelector('#acc-jacuzzi .accordion-body');
+      if (jacBody) {
+        jacBody.innerHTML = `
+          <img class="img-16-10" src="assets/img/jacuzzi.jpg" alt="${d.acc_jacuzzi_title}" loading="lazy" onerror="handleImgError(this, '${d.acc_jacuzzi_title}')" />
+          <ol class="step-list">${d.jacuzzi_steps.map(s => `<li>${s}</li>`).join('')}</ol>
+          <div class="callout">${d.jacuzzi_safety}</div>
+        `;
+      }
+      const braBody = document.querySelector('#acc-brasero .accordion-body');
+      if (braBody) {
+        braBody.innerHTML = `
+          <img class="img-16-10" src="assets/img/brasero.jpg" alt="${d.acc_brasero_title}" loading="lazy" onerror="handleImgError(this, '${d.acc_brasero_title}')" />
+          <ol class="step-list">${d.brasero_steps.map(s => `<li>${s}</li>`).join('')}</ol>
+        `;
+      }
+      const rulesCard = document.querySelector('#view-logement section.section:nth-of-type(3) .card');
+      if (rulesCard) {
+        rulesCard.innerHTML = `
+          <h2>${d.rules_title}</h2>
+          <ul class="step-list muted" style="font-size:0.92rem;margin-top:10px;">${d.rules_list.map(r => `<li>${r}</li>`).join('')}</ul>
+          <div class="callout callout-sage">${d.privacy_callout}</div>
+        `;
+      }
+    }
+
     function applyLang(lang) {
       currentLang = I18N[lang] ? lang : 'fr';
       document.documentElement.lang = currentLang;
@@ -1872,11 +2398,25 @@
         const key = el.dataset.i18n;
         if (dict[key]) el.textContent = dict[key];
       });
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const key = el.dataset.i18nHtml;
+        if (dict[key]) el.innerHTML = dict[key];
+      });
       document.querySelectorAll('.lang-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.lang === currentLang);
       });
+      renderHouseTranslations();
+      updateStayBanner();
+      renderChecklist();
       renderEvents();
       renderPlaces(document.querySelector('#around-filters .pill.active')?.dataset.cat || 'all');
+      renderActivities();
+      if (lastWeatherSample) {
+        applyWeatherUI(lastWeatherSample.temp, lastWeatherSample.windKmh, lastWeatherSample.precip, lastWeatherSample.sym);
+      }
+      if (lastForecastDays.length) {
+        renderForecastGrid(lastForecastDays);
+      }
     }
     document.querySelectorAll('.lang-btn').forEach(btn => {
       btn.addEventListener('click', () => applyLang(btn.dataset.lang));
@@ -1892,7 +2432,8 @@
       try { saved = JSON.parse(localStorage.getItem('augeline_checklist') || '{}'); } catch (e) {}
 
       let doneCount = 0;
-      container.innerHTML = CHECKLIST_ITEMS.map((item, idx) => {
+      const items = I18N[currentLang].checklist_items || CHECKLIST_ITEMS;
+      container.innerHTML = items.map((item, idx) => {
         const checked = !!saved[idx];
         if (checked) doneCount++;
         return `
@@ -1952,17 +2493,18 @@
         list.innerHTML = `<div class="card"><p class="muted" style="text-align:center;">Aucune activité ne correspond à cette combinaison de filtres.</p></div>`;
         return;
       }
-      list.innerHTML = filtered.map(a => `
-        <div class="card">
+      list.innerHTML = filtered.map((a, idx) => `
+        <div class="card activity-card" role="button" tabindex="0" onclick="openActivitySheetByTitle(${idx}, '${encodeURIComponent(a.title)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openActivitySheet('${encodeURIComponent(a.title)}');}">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
             <h3>${a.title}</h3>
             <span class="badge badge-sage">${a.dur}</span>
           </div>
           <p class="small muted" style="margin-top:6px;">${a.desc}</p>
           <div class="event-meta">
-            <span class="badge badge-champagne">${a.lieu.replace('_', ' ')}</span>
+            <span class="badge badge-champagne">${a.isHike ? 'Randonnée' : a.lieu.replace('_', ' ')}</span>
             <span class="small muted">${a.budget === 'gratuit' ? 'Gratuit' : a.budget === 'moins_20' ? '< 20 €' : 'Plus'}</span>
           </div>
+          <div class="activity-cta">${I18N[currentLang].activity_details_cta}</div>
         </div>
       `).join('');
     }
@@ -2039,7 +2581,7 @@
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
             <span class="badge badge-sage">${formatEventRange(ev)}</span>
-            ${ev.fav ? '<span class="badge badge-champagne">★ Coup de cœur</span>' : ''}
+            ${ev.fav ? `<span class="badge badge-champagne">${dict.fav_badge}</span>` : ''}
           </div>
           <h3 style="margin-top:6px;">${ev.title}</h3>
           <p class="small muted">${ev.city} (${ev.dist}) • ${ev.price} • ${ev.cat}</p>
@@ -2059,6 +2601,58 @@
         renderEvents();
       });
     });
+
+
+    function openActivitySheetByTitle(idx, encodedTitle) {
+      openActivitySheet(encodedTitle);
+    }
+
+    function openActivitySheet(encodedTitle) {
+      const title = decodeURIComponent(encodedTitle);
+      const act = ACTIVITIES.find(x => x.title === title);
+      if (!act) return;
+
+      document.getElementById('activity-sheet-badge').textContent = act.isHike ? 'Randonnée • Carte simplifiée' : `${act.lieu.replace('_', ' ')} • ${act.dur}`;
+      document.getElementById('activity-sheet-title').textContent = act.title;
+      document.getElementById('activity-sheet-desc').textContent = act.desc;
+
+      const extra = document.getElementById('activity-sheet-extra');
+      if (act.isHike) {
+        const wps = act.waypoints || ["Départ", "Point de vue", "Retour"];
+        extra.innerHTML = `
+          <div class="route-map-box">
+            <svg viewBox="0 0 360 120" width="100%" height="110" role="img" aria-label="Carte simplifiée de randonnée">
+              <rect x="0" y="0" width="360" height="120" rx="10" fill="#EFE7D8" />
+              <path d="M 20 96 C 95 28, 175 104, 250 40 C 288 16, 322 36, 338 66" fill="none" stroke="#8A9A82" stroke-width="4" stroke-dasharray="7 5" />
+              <circle cx="20" cy="96" r="7" fill="#4F6148" />
+              <circle cx="185" cy="68" r="6" fill="#C8A96A" />
+              <circle cx="338" cy="66" r="7" fill="#9E4A33" />
+              <text x="20" y="114" font-size="11" fill="#2F3133">Départ</text>
+              <text x="166" y="88" font-size="11" fill="#2F3133">Étape</text>
+              <text x="304" y="88" font-size="11" fill="#2F3133">Arrivée</text>
+            </svg>
+            <div class="route-waypoints">
+              ${wps.map((w, i) => `<div class="route-wp"><span class="route-dot"></span><span><strong>Étape ${i + 1} :</strong> ${w}</span></div>`).join('')}
+            </div>
+          </div>
+        `;
+      } else {
+        extra.innerHTML = `<div class="callout callout-sage" style="margin:0 0 10px;"><strong>${I18N[currentLang].activity_duration_label}</strong> ${act.dur} • <strong>${I18N[currentLang].activity_budget_label}</strong> ${act.budget === 'gratuit' ? I18N[currentLang].budget_gratuit : act.budget === 'moins_20' ? I18N[currentLang].budget_moins_20 : I18N[currentLang].budget_plus}</div>`;
+      }
+
+      const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(act.mapQuery || act.title)}`;
+      document.getElementById('activity-sheet-actions').innerHTML = `
+        <a class="btn btn-primary" href="${mapsUrl}" target="_blank" rel="noopener">${I18N[currentLang].activity_maps_cta}</a>
+      `;
+
+      document.getElementById('activity-backdrop').classList.add('open');
+      document.getElementById('activity-sheet').classList.add('open');
+    }
+
+    function closeActivitySheet() {
+      document.getElementById('activity-backdrop').classList.remove('open');
+      document.getElementById('activity-sheet').classList.remove('open');
+    }
 
     function openWifiSheet() {
       document.getElementById('wifi-backdrop').classList.add('open');
