@@ -943,9 +943,6 @@
         />
         <div class="hero-overlay">
           <div class="hero-top">
-            <button type="button" id="review-mode-btn" class="review-toggle-btn" onclick="toggleReviewMode()" aria-pressed="false">
-              ✏️ <span id="review-mode-label">Mode retour</span>
-            </button>
             <div class="lang-switcher" role="group" aria-label="Langue">
               <button class="lang-btn active" data-lang="fr">FR</button>
               <button class="lang-btn" data-lang="en">EN</button>
@@ -1043,7 +1040,7 @@
                 
               </div>
               <p class="muted" style="font-size:0.92rem;" data-i18n="host_msg">
-                « Bienvenue chez vous ! Prenez le temps de déconnecter face aux collines, profitez du jacuzzi sous les étoiles et n'hésitez pas à me solliciter pour une dégustation de champagne ou une belle côte de bœuf locale. »
+                « Bienvenue chez vous ! Prenez le temps de déconnecter au milieu des vaches, des chevaux et des vignes proches, profitez du jacuzzi sous les étoiles et n'hésitez pas à me solliciter pour une dégustation de champagne ou une belle côte de bœuf locale. »
               </p>
             </div>
           </div>
@@ -1085,7 +1082,7 @@
             Stationnement gratuit sur place dans la cour. Les modalités précises de remise des clés sont envoyées par message privé le jour de votre arrivée.
           </p>
           <div class="btn-row">
-            <a class="btn btn-primary" href="https://maps.google.com/?q=49.0258,3.3842" target="_blank" rel="noopener">
+            <a class="btn btn-primary" href="https://maps.google.com/?q=Ferme+de+Chaillouet,+02400+Chateau-Thierry" target="_blank" rel="noopener">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
               <span data-i18n="btn_itinerary">Itinéraire</span>
             </a>
@@ -1109,7 +1106,7 @@
               <ol class="step-list">
                 <li>Douche obligatoire avant d'entrer (sans crème ni maquillage).</li>
                 <li>Ouvrir la couverture thermique avec précaution et la replier.</li>
-                <li>Température pré-réglée à <strong>37–38 °C</strong>. Appuyer sur <em>Jets</em> pour les bulles.</li>
+                <li>Température pré-réglée à <strong>33–34 °C</strong>. Appuyer sur <em>Jets</em> pour les bulles.</li>
                 <li>Bien refermer la couverture après usage pour conserver la chaleur.</li>
               </ol>
               <div class="callout">
@@ -1141,7 +1138,7 @@
             </button>
             <div class="accordion-body">
               <img class="img-16-10" src="assets/img/chambre.jpg" alt="Chambre avec mur vert sauge" loading="lazy" onerror="handleImgError(this, 'Chambre')" />
-              <p data-i18n="chambre_desc">Chambre calme et lumineuse avec lit double grand confort, linge de lit fourni et vue dégagée sur la campagne.</p>
+              <p data-i18n="chambre_desc">Chambre calme et lumineuse avec lit double grand confort et linge de lit fourni.</p>
             </div>
           </div>
 
@@ -1181,6 +1178,9 @@
               <a class="btn btn-champagne btn-sm" href="sms:+33676715609?body=Bonjour%20Charles%2C%20nous%20souhaiterions%20commander%20une%20c%C3%B4te%20de%20b%C5%93uf%20locale%20pour%20notre%20s%C3%A9jour.">
                 <span data-i18n="btn_reserve_sms">Réserver via SMS / WhatsApp</span>
               </a>
+              <a class="btn btn-secondary btn-sm" href="sms:+33676715609?body=Bonjour%20Charles%2C%20nous%20souhaiterions%20ajouter%20une%20bouteille%20de%20champagne%20%C3%A0%20notre%20commande%20de%20c%C3%B4te%20de%20b%C5%93uf.">
+                🍾 + Bouteille de champagne
+              </a>
             </div>
           </div>
         </section>
@@ -1190,7 +1190,7 @@
             <h2 data-i18n="rules_title">Règles de vie & Vie privée</h2>
             <ul class="step-list muted" style="font-size:0.92rem;margin-top:10px;">
               <li><strong>Occupation :</strong> 2 personnes maximum, pas de fêtes.</li>
-              <li><strong>Tabac :</strong> non-fumeur à l'intérieur (cendrier en extérieur).</li>
+              <li><strong>Tabac :</strong> non-fumeur à l'intérieur.</li>
               <li><strong>Ferme :</strong> merci de respecter les zones privées et les engins agricoles.</li>
               <li><strong>Tri des déchets :</strong> bacs dédiés et conteneur verre à proximité.</li>
             </ul>
@@ -1523,7 +1523,7 @@
     <div id="toast" class="toast" role="status" aria-live="polite">Copié !</div>
 
     <footer class="app-footer">
-      La Maison d'Augéline • <a href="https://api.met.no/" target="_blank" rel="noopener" data-i18n="weather_source_footer">Données météo : MET Norway</a>
+      La Maison d'Augéline • <a href="https://api.met.no/" target="_blank" rel="noopener" data-i18n="weather_source_footer">Données météo : MET Norway</a> • <a href="javascript:void(0)" id="review-mode-btn" onclick="toggleReviewMode()" aria-pressed="false" style="opacity:0.65;font-weight:400;"><span id="review-mode-label">Mode retour</span></a>
     </footer>
   </div>
 
@@ -1598,7 +1598,7 @@
         season_title: "Pendant votre séjour",
         see_agenda: "Agenda →",
         host_title: "Le mot de Charles",
-        host_msg: "« Bienvenue chez vous ! Prenez le temps de déconnecter face aux collines, profitez du jacuzzi sous les étoiles et n'hésitez pas à me solliciter pour une dégustation de champagne ou une belle côte de bœuf locale. »",
+        host_msg: "« Bienvenue chez vous ! Prenez le temps de déconnecter au milieu des vaches, des chevaux et des vignes proches, profitez du jacuzzi sous les étoiles et n'hésitez pas à me solliciter pour une dégustation de champagne ou une belle côte de bœuf locale. »",
         house_title: "Le logement",
         arrival_title: "Arrivée & accès",
         arrival_address: "La Ferme de Chaillouet, 02400 Château-Thierry",
@@ -1612,7 +1612,7 @@
         jacuzzi_steps: [
           "Douche obligatoire avant d'entrer (sans crème ni maquillage).",
           "Ouvrir la couverture thermique avec précaution et la replier.",
-          "Température pré-réglée à <strong>37–38 °C</strong>. Appuyer sur <em>Jets</em> pour les bulles.",
+          "Température pré-réglée à <strong>33–34 °C</strong>. Appuyer sur <em>Jets</em> pour les bulles.",
           "Bien refermer la couverture après usage pour conserver la chaleur."
         ],
         jacuzzi_safety: "<strong>Sécurité jacuzzi :</strong> Déconseillé ou sur avis médical en cas de grossesse ou de problème cardiaque. Éviter après consommation d'alcool, bien s'hydrater et <strong>sortir immédiatement en cas d'orage</strong>. Aucun verre en verre dans l'eau (flûtes incassables fournies).",
@@ -1624,7 +1624,7 @@
           "Laisser les braises s'éteindre naturellement avant de vous coucher."
         ],
         acc_chambre_title: "Chambre & Literie",
-        chambre_desc: "Chambre calme et lumineuse avec lit double grand confort, linge de lit fourni et vue dégagée sur la campagne.",
+        chambre_desc: "Chambre calme et lumineuse avec lit double grand confort et linge de lit fourni.",
         acc_sdb_title: "TV, Salle de bain & Linge",
         sdb_desc: "Télévision connectée (pensez à déconnecter vos comptes personnels au départ). Serviettes de bain, serviettes dédiées au jacuzzi, sèche-cheveux et linge de lit fournis.",
         extras_title: "Prestations en option",
@@ -1639,7 +1639,7 @@
         rules_title: "Règles de vie & Vie privée",
         rules_list: [
           "<strong>Occupation :</strong> 2 personnes maximum, pas de fêtes.",
-          "<strong>Tabac :</strong> non-fumeur à l'intérieur (cendrier en extérieur).",
+          "<strong>Tabac :</strong> non-fumeur à l'intérieur.",
           "<strong>Ferme :</strong> merci de respecter les zones privées et les engins agricoles.",
           "<strong>Tri des déchets :</strong> bacs dédiés et conteneur verre à proximité."
         ],
@@ -1650,7 +1650,7 @@
           "Vaisselle faite et rangée",
           "Poubelles fermées et triées",
           "Fenêtres et portes bien fermées",
-          "Chauffage réglé sur la consigne",
+          "Chauffage baissé à 22 °C",
           "Couverture du jacuzzi bien refermée",
           "Brasero / barbecue complètement éteint",
           "Linge utilisé rassemblé à l'endroit prévu",
@@ -1737,7 +1737,7 @@
         jacuzzi_steps: [
           "Shower required before entering (no lotions or makeup).",
           "Lift the thermal cover carefully and fold it back.",
-          "Pre-set temperature: <strong>37–38 °C</strong>. Press <em>Jets</em> for bubbles.",
+          "Pre-set temperature: <strong>33–34 °C</strong>. Press <em>Jets</em> for bubbles.",
           "Close the cover securely after use to retain heat."
         ],
         jacuzzi_safety: "<strong>Jacuzzi safety:</strong> Not recommended or consult a doctor if pregnant or with heart conditions. Avoid after alcohol, stay hydrated, and <strong>exit immediately during storms</strong>. No glass in the water (unbreakable flutes provided).",
@@ -1764,7 +1764,7 @@
         rules_title: "House rules & Privacy",
         rules_list: [
           "<strong>Occupancy:</strong> 2 guests max, no parties.",
-          "<strong>Smoking:</strong> non-smoking indoors (ashtray outside).",
+          "<strong>Smoking:</strong> non-smoking indoors.",
           "<strong>Farm:</strong> please respect private areas and farm machinery.",
           "<strong>Recycling:</strong> dedicated bins and glass container nearby."
         ],
@@ -1862,7 +1862,7 @@
         jacuzzi_steps: [
           "Vorheriges Duschen ist Pflicht (ohne Creme oder Make-up).",
           "Thermoabdeckung vorsichtig öffnen und zurückklappen.",
-          "Voreingestellte Temperatur: <strong>37–38 °C</strong>. Für Blasen <em>Jets</em> drücken.",
+          "Voreingestellte Temperatur: <strong>33–34 °C</strong>. Für Blasen <em>Jets</em> drücken.",
           "Nach Gebrauch gut schließen, um die Wärme zu halten."
         ],
         jacuzzi_safety: "<strong>Jacuzzi-Sicherheit:</strong> Bei Schwangerschaft oder Herzproblemen nicht empfohlen bzw. ärztlich abklären. Nach Alkohol vermeiden, ausreichend trinken und <strong>bei Gewitter sofort aussteigen</strong>. Kein Glas im Wasser.",
@@ -1889,7 +1889,7 @@
         rules_title: "Hausregeln & Privatsphäre",
         rules_list: [
           "<strong>Belegung:</strong> maximal 2 Personen, keine Partys.",
-          "<strong>Rauchen:</strong> drinnen Nichtraucher (Ascher draußen).",
+          "<strong>Rauchen:</strong> drinnen Nichtraucher.",
           "<strong>Hof:</strong> bitte Privatbereiche und Landmaschinen respektieren.",
           "<strong>Mülltrennung:</strong> getrennte Tonnen und Glascontainer in der Nähe."
         ],
@@ -1987,7 +1987,7 @@
         jacuzzi_steps: [
           "Douchen verplicht vóór gebruik (zonder crème of make-up).",
           "Thermische cover voorzichtig openen en opvouwen.",
-          "Vooringestelde temperatuur: <strong>37–38 °C</strong>. Druk op <em>Jets</em> voor bubbels.",
+          "Vooringestelde temperatuur: <strong>33–34 °C</strong>. Druk op <em>Jets</em> voor bubbels.",
           "Cover na gebruik goed sluiten om warmte te behouden."
         ],
         jacuzzi_safety: "<strong>Jacuzzi-veiligheid:</strong> Afgeraden of overleg met arts bij zwangerschap/hartklachten. Vermijd na alcohol, drink water en <strong>stap direct uit bij onweer</strong>. Geen glas in het water.",
@@ -2014,7 +2014,7 @@
         rules_title: "Huisregels & Privacy",
         rules_list: [
           "<strong>Bezetting:</strong> maximaal 2 personen, geen feesten.",
-          "<strong>Roken:</strong> binnen niet roken (asbak buiten).",
+          "<strong>Roken:</strong> binnen niet roken.",
           "<strong>Boerderij:</strong> respecteer privéterrein en landbouwmachines.",
           "<strong>Afvalscheiding:</strong> aparte bakken en glasbak in de buurt."
         ],
@@ -2112,7 +2112,7 @@
         jacuzzi_steps: [
           "Ducha obligatoria antes de entrar (sin crema ni maquillaje).",
           "Abrir la cubierta térmica con cuidado y plegarla.",
-          "Temperatura preajustada: <strong>37–38 °C</strong>. Pulsa <em>Jets</em> para burbujas.",
+          "Temperatura preajustada: <strong>33–34 °C</strong>. Pulsa <em>Jets</em> para burbujas.",
           "Cerrar bien la cubierta tras usar para conservar el calor."
         ],
         jacuzzi_safety: "<strong>Seguridad jacuzzi:</strong> No recomendado o consultar médico en embarazo o problemas cardíacos. Evitar tras alcohol, hidratarse y <strong>salir de inmediato si hay tormenta</strong>. Sin vidrio en el agua.",
@@ -2139,7 +2139,7 @@
         rules_title: "Normas y Privacidad",
         rules_list: [
           "<strong>Ocupación:</strong> máximo 2 personas, prohibidas las fiestas.",
-          "<strong>Tabaco:</strong> prohibido fumar dentro (cenicero fuera).",
+          "<strong>Tabaco:</strong> prohibido fumar dentro.",
           "<strong>Finca:</strong> respeta zonas privadas y maquinaria agrícola.",
           "<strong>Reciclaje:</strong> contenedores separados y vidrio cerca."
         ],
@@ -2352,7 +2352,7 @@
       "Vaisselle faite et rangée",
       "Poubelles fermées et triées",
       "Fenêtres et portes bien fermées",
-      "Chauffage réglé sur la consigne",
+      "Chauffage baissé à 22 °C",
       "Couverture du jacuzzi bien refermée",
       "Brasero / barbecue complètement éteint",
       "Linge utilisé rassemblé à l'endroit prévu",
